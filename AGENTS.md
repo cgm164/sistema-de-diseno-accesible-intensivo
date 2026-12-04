@@ -17,6 +17,10 @@ https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
 - Los estilos de texto de Figma no tienen variables propias. Se convierten en `--texto-<estilo>-<propiedad>`, con el nombre del estilo en minúsculas y sin tildes. Por ejemplo, `--texto-titulo-1-peso`.
 - Para actualizar los tokens, vuelve a leer las variables de Figma, actualiza `figma.json` y ejecuta `npm run tokens`.
 
+### Componentes nuevos en Figma
+
+- Para crear una componente nueva en Figma (maestro, página `↳` y ficha del componente), usa la skill `/nueva-componente-figma`.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
