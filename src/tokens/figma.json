@@ -53,6 +53,8 @@
         { "nombre": "target/min", "tipo": "FLOAT", "css": "--target-min", "valor": 44, "descripcion": "Tamaño mínimo del área de pulsación: 44 × 44 px.", "ambitos": ["WIDTH_HEIGHT"] },
         { "nombre": "radius/control", "tipo": "FLOAT", "css": "--radius-control", "valor": 6, "descripcion": "Esquinas de botones y campos.", "ambitos": ["CORNER_RADIUS"] },
         { "nombre": "radius/card", "tipo": "FLOAT", "css": "--radius-card", "valor": 12, "descripcion": "Esquinas de tarjetas y diálogos.", "ambitos": ["CORNER_RADIUS"] },
+        { "nombre": "border/width", "tipo": "FLOAT", "css": "--border-width", "valor": 2, "descripcion": "Grosor del borde de los controles (caja de la casilla, campos).", "ambitos": ["STROKE_FLOAT"] },
+        { "nombre": "opacity/disabled", "tipo": "FLOAT", "css": "--opacity-disabled", "valor": 40, "descripcion": "Opacidad de un control desactivado, en %. Un control desactivado no necesita cumplir el contraste mínimo (WCAG 1.4.3).", "ambitos": ["OPACITY"] },
         { "nombre": "font-size/small", "tipo": "FLOAT", "css": "--font-size-small", "valor": 14, "descripcion": "0.875rem", "ambitos": ["FONT_SIZE"] },
         { "nombre": "font-size/body", "tipo": "FLOAT", "css": "--font-size-body", "valor": 16, "descripcion": "1rem", "ambitos": ["FONT_SIZE"] },
         { "nombre": "font-size/heading-2", "tipo": "FLOAT", "css": "--font-size-heading-2", "valor": 24, "descripcion": "1.5rem", "ambitos": ["FONT_SIZE"] },

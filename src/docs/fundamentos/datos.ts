@@ -11,7 +11,8 @@ export type Ambito =
   | 'GAP'
   | 'WIDTH_HEIGHT'
   | 'CORNER_RADIUS'
-  | 'FONT_SIZE';
+  | 'FONT_SIZE'
+  | 'OPACITY';
 
 export interface Variable {
   nombre: string;
@@ -89,6 +90,7 @@ export const ambitos: Record<Ambito, { figma: string; css: string }> = {
   WIDTH_HEIGHT: { figma: 'Ancho y alto', css: 'width, height, min-width, min-height' },
   CORNER_RADIUS: { figma: 'Radio de esquinas', css: 'border-radius' },
   FONT_SIZE: { figma: 'Tamaño de letra', css: 'font-size' },
+  OPACITY: { figma: 'Opacidad', css: 'opacity' },
 };
 
 // ---------- Color: grupos, contraste y fondos ----------

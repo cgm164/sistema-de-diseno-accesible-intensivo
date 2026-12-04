@@ -7,6 +7,10 @@ import '../src/index';
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
   parameters: {
+    a11y: {
+      // Una violación de accesibilidad hace fallar la prueba de la historia.
+      test: 'error',
+    },
     controls: {
       matchers: {
        color: /(background|color)$/i,

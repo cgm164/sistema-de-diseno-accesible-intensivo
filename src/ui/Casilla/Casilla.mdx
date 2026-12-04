@@ -1,0 +1,107 @@
+import { Meta, Canvas, Controls, ArgTypes, Source } from '@storybook/addon-docs/blocks';
+import { Cabecera, Seccion, Matriz, Anatomia, HazNoHagas, Accesibilidad } from '../_ficha';
+import * as Historias from './Casilla.stories';
+import { contrato } from './Casilla.contrato';
+import { Casilla } from './Casilla';
+
+<Meta of={Historias} />
+
+<Cabecera
+  nombre="Casilla"
+  estado="Borrador · 0.1"
+  descripcion="Activa o desactiva una opción que no depende de otras, como «Es para regalo»."
+  nota="Teclado, ARIA y axe probados automáticamente. Falta la revisión manual con lector de pantalla para pasar a Estable · 1.0."
+  figma="286-44"
+/>
+
+<Seccion
+  titulo="Variantes"
+  frase="Tres marcas por cuatro estados. Propiedades: Marca, Estado, Etiqueta y Texto de error. El foco solo aparece al llegar con el teclado: míralo en la historia Foco."
+>
+  <Matriz
+    columnas={['Normal', 'Desactivada', 'Error']}
+    filas={[
+      {
+        nombre: 'Sin marcar',
+        celdas: [
+          <Casilla etiqueta="Es para regalo" />,
+          <Casilla etiqueta="Es para regalo" desactivada />,
+          <Casilla etiqueta="Es para regalo" error="Marca la casilla para continuar" />,
+        ],
+      },
+      {
+        nombre: 'Marcada',
+        celdas: [
+          <Casilla etiqueta="Es para regalo" defaultSelected />,
+          <Casilla etiqueta="Es para regalo" defaultSelected desactivada />,
+          <Casilla etiqueta="Es para regalo" defaultSelected error="Marca la casilla para continuar" />,
+        ],
+      },
+      {
+        nombre: 'Indeterminada',
+        celdas: [
+          <Casilla etiqueta="Es para regalo" isIndeterminate />,
+          <Casilla etiqueta="Es para regalo" isIndeterminate desactivada />,
+          <Casilla etiqueta="Es para regalo" isIndeterminate error="Marca la casilla para continuar" />,
+        ],
+      },
+    ]}
+  />
+  <Canvas of={Historias.SinMarcar} />
+  <Controls of={Historias.SinMarcar} include={['etiqueta', 'error', 'desactivada', 'defaultSelected', 'isIndeterminate']} />
+</Seccion>
+
+<Seccion titulo="Anatomía">
+  <Anatomia
+    ejemplo={<Casilla etiqueta="Es para regalo" defaultSelected error="Marca la casilla para continuar" />}
+    partes={[
+      {
+        nombre: 'Caja',
+        explicacion: '24 × 24 px dentro de una zona de 44 px de alto. Marcada, lleva la marca; indeterminada, un guion.',
+      },
+      { nombre: 'Etiqueta', explicacion: 'Es el nombre accesible. Pulsarla también marca la casilla.' },
+      { nombre: 'Texto de error', explicacion: 'Solo en el estado Error. Explica qué falta; el color no basta.' },
+    ]}
+  />
+</Seccion>
+
+<Seccion titulo="Uso">
+  <HazNoHagas
+    haz={{
+      ejemplo: <Casilla etiqueta="Es para regalo" />,
+      texto: 'Úsala para una opción que se activa o no, sin depender de otras.',
+    }}
+    noHagas={{
+      ejemplo: (
+        <>
+          <Casilla etiqueta="Envío estándar" />
+          <Casilla etiqueta="Envío urgente" />
+        </>
+      ),
+      texto: 'No la uses para elegir una entre varias opciones: para eso son los botones de opción.',
+    }}
+  />
+
+  Indeterminada solo tiene sentido en una **casilla madre** que marca o desmarca un grupo de casillas: está a medias cuando unas opciones del grupo están marcadas y otras no. Quien la usa calcula `isIndeterminate` a partir del grupo.
+
+  <Canvas of={Historias.CasillaMadre} />
+</Seccion>
+
+<Seccion titulo="Accesibilidad">
+  <Accesibilidad contrato={contrato} />
+</Seccion>
+
+<Seccion titulo="Código">
+  <Source language="tsx" code={`import { Casilla } from './ui';
+
+<Casilla etiqueta="Es para regalo" defaultSelected onChange={(marcada) => …} />`} />
+
+  La marca es estado de uso: `defaultSelected` (sin controlar) o `isSelected` con `onChange` (controlada), como en React Aria.
+
+  <ArgTypes
+    of={Historias}
+    include={['etiqueta', 'error', 'desactivada', 'defaultSelected', 'isSelected', 'onChange', 'isIndeterminate', 'isRequired', 'name', 'value', 'aria-controls']}
+  />
+
+  El resto de props de `CheckboxField` de React Aria también se aceptan.
+</Seccion>

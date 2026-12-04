@@ -21,6 +21,10 @@ https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
 
 - Para crear una componente nueva en Figma (maestro, página `↳` y ficha del componente), usa la skill `/nueva-componente-figma`.
 
+### Componentes nuevas en código
+
+- Para pasar a código una componente que ya está en Figma (componente React, historias y ficha en Storybook), usa la skill `/nueva-componente-codigo`. Antes de escribir código investiga su patrón en el ARIA Authoring Practices Guide (APG) del W3C y los criterios WCAG 2.2 AA, y deja un contrato de accesibilidad con una prueba por cada línea.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 

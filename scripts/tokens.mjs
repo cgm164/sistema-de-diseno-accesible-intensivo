@@ -10,8 +10,10 @@ const salida = fileURLToPath(new URL('src/tokens/tokens.css', raiz));
 const variables = figma.colecciones.flatMap((c) => c.variables.map((v) => ({ ...v, coleccion: c.nombre })));
 const porNombre = new Map(variables.map((v) => [v.nombre, v]));
 
-// Las medidas que Figma documenta en rem (space/*, font-size/*) van en rem; el resto, en px.
+// Las medidas que Figma documenta en rem (space/*, font-size/*) van en rem; las opacidades
+// (opacity/*), que Figma guarda en %, van sin unidad de 0 a 1; el resto, en px.
 const enRem = (nombre) => nombre.startsWith('space/') || nombre.startsWith('font-size/');
+const esOpacidad = (nombre) => nombre.startsWith('opacity/');
 const numero = (n) => String(Number(n.toFixed(4)));
 
 function valorCss(v) {
@@ -21,6 +23,7 @@ function valorCss(v) {
     return `var(${destino.css})`;
   }
   if (v.tipo === 'COLOR') return v.valor;
+  if (v.tipo === 'FLOAT' && esOpacidad(v.nombre)) return numero(v.valor / 100);
   if (v.tipo === 'FLOAT') return enRem(v.nombre) ? `${numero(v.valor / 16)}rem` : `${numero(v.valor)}px`;
   throw new Error(`${v.nombre}: tipo ${v.tipo} no soportado`);
 }
