@@ -1,0 +1,39 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Roles, EjemplosDeColor } from './componentes/Color';
+
+<Meta title="Fundamentos/Color/Roles" />
+
+# Roles de color
+
+La colección **Roles** de Figma (modo *Claro*) da un significado a cada color. **Es lo que usan los componentes.**
+Cada rol apunta a un color de la [paleta](?path=/docs/fundamentos-color-paleta--docs) y llega al código como variable CSS.
+
+Cada tarjeta muestra:
+
+- **Nombre en Figma y variable CSS.** Pulsa la variable para copiarla.
+- **Cadena de alias**: rol → color de paleta → valor.
+- **Descripción** de la variable en Figma.
+- **Dónde se puede usar**: el ámbito de la variable en Figma y su propiedad equivalente en CSS. Un rol de texto no se usa como fondo, y al revés.
+- **Contraste calculado** contra los fondos que indica su descripción, con el criterio WCAG 2.2: 4,5:1 para texto normal (AA), 3:1 para texto grande (AA) y 7:1 para AAA. Para bordes y anillos de foco se exige 3:1 (criterio 1.4.11).
+
+## Fondos
+
+<Roles grupo="Fondos" />
+
+## Texto
+
+<Roles grupo="Texto" />
+
+> **Atención:** `color/text/tertiary` no llega a 4,5:1. En Figma, la variable dice «notas pequeñas», pero la página Fundamentos dice que solo vale para bordes, iconos y texto grande. Con este contraste, úsalo solo en texto grande hasta que se aclare en Figma.
+
+## Acción y marca
+
+<Roles grupo="Acción y marca" />
+
+## Estado
+
+<Roles grupo="Estado" />
+
+## En contexto
+
+<EjemplosDeColor />

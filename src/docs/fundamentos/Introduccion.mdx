@@ -1,0 +1,66 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { archivoFigma, fechaExportacion, paleta, roles, medidas, estilosDeTexto } from './datos';
+
+<Meta title="Fundamentos/Introducción" />
+
+# Fundamentos
+
+Los fundamentos son las decisiones básicas que comparten todos los componentes: **color, tipografía, espacio, forma y foco**.
+No se inventan en el código: vienen de las variables y los estilos de texto de [Figma]({archivoFigma}), que es la fuente de verdad.
+
+Copia actual de Figma: **{paleta.length} colores de paleta, {roles.length} roles, {medidas.length} medidas y {estilosDeTexto.length} estilos de texto**, exportados el {fechaExportacion}.
+
+## De Figma al código
+
+```text
+Figma (variables y estilos de texto)
+   │  se leen con el conector de Figma
+   ▼
+src/tokens/figma.json        ← copia fiel, mismos nombres que en Figma
+   │  npm run tokens
+   ▼
+src/tokens/tokens.css        ← variables CSS generadas (no se edita a mano)
+   │  var(--…)
+   ▼
+componentes
+```
+
+## Tres capas
+
+1. **Paleta**: los colores en bruto (`blanco`, `tinta-900`, `teja-700`…). Solo la usan los roles. **Ningún componente usa la paleta directamente.**
+2. **Roles**: el significado de cada color (`color/text/primary`, `color/action`…). Cada rol apunta a un color de la paleta. Los componentes usan siempre roles.
+3. **Medidas y estilos de texto**: espacio, radios, foco, área mínima y tipografía.
+
+Así, si mañana la marca cambia de rojo teja a otro color, solo cambia la paleta y todos los componentes se actualizan.
+
+## Reglas
+
+- **Mismos nombres que en Figma** para tokens, componentes y propiedades. `color/background/page` en Figma es `--color-background-page` en CSS: el nombre CSS sale del campo *code syntax* de cada variable.
+- **Solo tokens.** Nada de `#hex`, `px` o `rem` escritos a mano en componentes ni estilos.
+- **Si Figma y el código no coinciden, se pregunta antes de cambiar nada.**
+- Los estilos de texto no tienen variables en Figma. En código son grupos de tokens `--texto-<estilo>-<propiedad>`, con el nombre en minúsculas y sin tildes (`Título 1` → `--texto-titulo-1-peso`).
+
+## Cómo se usa un token
+
+```css
+.tarjeta {
+  background: var(--color-background-card);
+  color: var(--color-text-primary);
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  font-family: var(--texto-cuerpo-familia);
+  font-size: var(--texto-cuerpo-tamano);
+  line-height: var(--texto-cuerpo-interlineado);
+}
+```
+
+```ts
+// En la app que use la librería: fuente Inter + todos los tokens
+import 'sistema-diseno';
+```
+
+## Actualizar los tokens
+
+1. Lee de nuevo las variables y estilos de texto de Figma y actualiza `src/tokens/figma.json`.
+2. Ejecuta `npm run tokens`.
+3. Revisa el cambio en `tokens.css` y en estas páginas antes de hacer commit.

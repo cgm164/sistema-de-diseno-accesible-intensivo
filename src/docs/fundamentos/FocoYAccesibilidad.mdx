@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { DemoFoco, DemoObjetivo, TablaDeMedidas } from './componentes/Medidas';
+import { ResumenContrastes } from './componentes/Color';
+
+<Meta title="Fundamentos/Foco y accesibilidad" />
+
+# Foco y accesibilidad
+
+## Foco
+
+Todos los componentes que se pueden usar con el teclado muestran un **anillo de foco** al recibirlo. El anillo **no se quita nunca**.
+
+```css
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+```
+
+<DemoFoco />
+
+<TablaDeMedidas prefijo="focus/" />
+
+## Área mínima de pulsación
+
+Ningún control que se pueda pulsar mide menos de **44 × 44 px**, aunque el icono sea más pequeño. Esto supera el mínimo de WCAG 2.2 (24 × 24, criterio 2.5.8) y alcanza el nivel AAA (2.5.5).
+
+```css
+.control {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+}
+```
+
+<DemoObjetivo />
+
+<TablaDeMedidas prefijo="target/" />
+
+## Contraste
+
+Contraste calculado entre cada rol y los fondos sobre los que se usa, según la descripción de su variable en Figma.
+
+<ResumenContrastes />

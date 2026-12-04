@@ -1,0 +1,14 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Paleta } from './componentes/Color';
+
+<Meta title="Fundamentos/Color/Paleta" />
+
+# Paleta
+
+La colección **Paleta** de Figma (modo *Valor*) contiene los colores en bruto del sistema.
+
+> **Los componentes nunca usan la paleta directamente.** Usan siempre un [rol](?path=/docs/fundamentos-color-roles--docs), que apunta a uno de estos colores. Las variables de paleta existen en CSS solo para que los roles puedan referirse a ellas.
+
+Cada tarjeta indica qué roles usan ese color. Un color **sin uso** está en Figma pero ningún rol lo usa todavía.
+
+<Paleta />

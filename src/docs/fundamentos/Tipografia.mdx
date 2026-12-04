@@ -1,0 +1,43 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Estilos, TablaDeEstilos, TokensDeEstilos, EscalaDeTamanos } from './componentes/Tipografia';
+
+<Meta title="Fundamentos/Tipografía" />
+
+# Tipografía
+
+Una sola familia, **Inter**, y siete estilos de texto definidos en Figma. **Usa siempre un estilo completo**: no cambies el tamaño ni el peso por separado.
+
+En código, Inter se carga desde el paquete `@fontsource-variable/inter`, que ya importa la librería.
+
+## Estilos
+
+<Estilos />
+
+## Especificación
+
+<TablaDeEstilos />
+
+## Tokens por estilo
+
+En Figma, los estilos de texto no tienen variables de familia, peso ni interlineado. En código, cada estilo se convierte en un grupo de seis tokens, `--texto-<estilo>-<propiedad>`. El tamaño apunta a la variable `font-size/*` correspondiente.
+
+```css
+.titulo {
+  font-family: var(--texto-titulo-1-familia);
+  font-size: var(--texto-titulo-1-tamano);
+  font-weight: var(--texto-titulo-1-peso);
+  line-height: var(--texto-titulo-1-interlineado);
+  letter-spacing: var(--texto-titulo-1-espaciado);
+  text-decoration: var(--texto-titulo-1-decoracion);
+}
+```
+
+<TokensDeEstilos />
+
+## Escala de tamaños
+
+Variables `font-size/*` de la colección **Medidas**. En código van en `rem`, para respetar el tamaño de letra que elija cada persona en su navegador.
+
+<EscalaDeTamanos />
+
+> En Figma, solo **Portada** y **Enlace** tienen el tamaño enlazado a su variable `font-size/*`. Para el resto, el código usa la variable con el mismo valor.
