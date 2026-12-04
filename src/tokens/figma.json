@@ -1,0 +1,76 @@
+{
+  "archivo": "https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2",
+  "exportado": "2026-12-04",
+  "colecciones": [
+    {
+      "nombre": "Paleta",
+      "modo": "Valor",
+      "variables": [
+        { "nombre": "blanco", "tipo": "COLOR", "css": "--blanco", "valor": "#ffffff", "descripcion": "", "ambitos": [] },
+        { "nombre": "crema-100", "tipo": "COLOR", "css": "--crema-100", "valor": "#f6f0e2", "descripcion": "", "ambitos": [] },
+        { "nombre": "gris-400", "tipo": "COLOR", "css": "--gris-400", "valor": "#8c8c8c", "descripcion": "", "ambitos": [] },
+        { "nombre": "gris-600", "tipo": "COLOR", "css": "--gris-600", "valor": "#2f2f2f", "descripcion": "", "ambitos": [] },
+        { "nombre": "tinta-900", "tipo": "COLOR", "css": "--tinta-900", "valor": "#161616", "descripcion": "", "ambitos": [] },
+        { "nombre": "teja-500", "tipo": "COLOR", "css": "--teja-500", "valor": "#c8553d", "descripcion": "", "ambitos": [] },
+        { "nombre": "teja-700", "tipo": "COLOR", "css": "--teja-700", "valor": "#a63d2a", "descripcion": "", "ambitos": [] },
+        { "nombre": "rojo-700", "tipo": "COLOR", "css": "--rojo-700", "valor": "#b42318", "descripcion": "", "ambitos": [] },
+        { "nombre": "rojo-100", "tipo": "COLOR", "css": "--rojo-100", "valor": "#fdecea", "descripcion": "", "ambitos": [] },
+        { "nombre": "verde-700", "tipo": "COLOR", "css": "--verde-700", "valor": "#1e6b3a", "descripcion": "", "ambitos": [] },
+        { "nombre": "verde-100", "tipo": "COLOR", "css": "--verde-100", "valor": "#e6f2ea", "descripcion": "", "ambitos": [] }
+      ]
+    },
+    {
+      "nombre": "Roles",
+      "modo": "Claro",
+      "variables": [
+        { "nombre": "color/background/page", "tipo": "COLOR", "css": "--color-background-page", "alias": "blanco", "descripcion": "Fondo de todas las páginas.", "ambitos": ["FRAME_FILL", "SHAPE_FILL"] },
+        { "nombre": "color/background/card", "tipo": "COLOR", "css": "--color-background-card", "alias": "crema-100", "descripcion": "Fondo de las tarjetas de obra y de los diálogos.", "ambitos": ["FRAME_FILL", "SHAPE_FILL"] },
+        { "nombre": "color/text/primary", "tipo": "COLOR", "css": "--color-text-primary", "alias": "tinta-900", "descripcion": "Texto principal y títulos. Sobre page y card.", "ambitos": ["TEXT_FILL"] },
+        { "nombre": "color/text/secondary", "tipo": "COLOR", "css": "--color-text-secondary", "alias": "gris-600", "descripcion": "Texto secundario: autoría, técnica, fechas. Sobre page y card.", "ambitos": ["TEXT_FILL"] },
+        { "nombre": "color/text/tertiary", "tipo": "COLOR", "css": "--color-text-tertiary", "alias": "gris-400", "descripcion": "Notas pequeñas: referencia del lote, pies de foto. Sobre page y card.", "ambitos": ["TEXT_FILL"] },
+        { "nombre": "color/action", "tipo": "COLOR", "css": "--color-action", "alias": "tinta-900", "descripcion": "Botones principales, enlaces y la opción elegida. Sobre page y card.", "ambitos": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL"] },
+        { "nombre": "color/on-action", "tipo": "COLOR", "css": "--color-on-action", "alias": "blanco", "descripcion": "Texto e iconos encima de color/action.", "ambitos": ["SHAPE_FILL", "TEXT_FILL"] },
+        { "nombre": "color/brand", "tipo": "COLOR", "css": "--color-brand", "alias": "teja-700", "descripcion": "Detalles de marca y titulares grandes. Sobre page.", "ambitos": ["SHAPE_FILL", "TEXT_FILL"] },
+        { "nombre": "color/focus", "tipo": "COLOR", "css": "--color-focus", "alias": "teja-700", "descripcion": "Contorno de foco de todos los componentes. Sobre page y card.", "ambitos": ["STROKE_COLOR"] },
+        { "nombre": "color/border", "tipo": "COLOR", "css": "--color-border", "alias": "gris-600", "descripcion": "Borde de campos y botones secundarios. Sobre page y card.", "ambitos": ["STROKE_COLOR"] },
+        { "nombre": "color/error", "tipo": "COLOR", "css": "--color-error", "alias": "rojo-700", "descripcion": "Texto e icono de error. Sobre color/background/error.", "ambitos": ["SHAPE_FILL", "TEXT_FILL"] },
+        { "nombre": "color/background/error", "tipo": "COLOR", "css": "--color-background-error", "alias": "rojo-100", "descripcion": "Fondo del mensaje de error.", "ambitos": ["FRAME_FILL", "SHAPE_FILL"] },
+        { "nombre": "color/success", "tipo": "COLOR", "css": "--color-success", "alias": "verde-700", "descripcion": "Texto e icono de éxito. Sobre color/background/success.", "ambitos": ["SHAPE_FILL", "TEXT_FILL"] },
+        { "nombre": "color/background/success", "tipo": "COLOR", "css": "--color-background-success", "alias": "verde-100", "descripcion": "Fondo del mensaje de éxito.", "ambitos": ["FRAME_FILL", "SHAPE_FILL"] }
+      ]
+    },
+    {
+      "nombre": "Medidas",
+      "modo": "Valor",
+      "variables": [
+        { "nombre": "space/1", "tipo": "FLOAT", "css": "--space-1", "valor": 4, "descripcion": "0.25rem", "ambitos": ["GAP"] },
+        { "nombre": "space/2", "tipo": "FLOAT", "css": "--space-2", "valor": 8, "descripcion": "0.5rem", "ambitos": ["GAP"] },
+        { "nombre": "space/3", "tipo": "FLOAT", "css": "--space-3", "valor": 16, "descripcion": "1rem", "ambitos": ["GAP"] },
+        { "nombre": "space/4", "tipo": "FLOAT", "css": "--space-4", "valor": 24, "descripcion": "1.5rem", "ambitos": ["GAP"] },
+        { "nombre": "space/5", "tipo": "FLOAT", "css": "--space-5", "valor": 32, "descripcion": "2rem", "ambitos": ["GAP"] },
+        { "nombre": "focus/width", "tipo": "FLOAT", "css": "--focus-width", "valor": 3, "descripcion": "Grosor del contorno de foco.", "ambitos": ["STROKE_FLOAT"] },
+        { "nombre": "focus/offset", "tipo": "FLOAT", "css": "--focus-offset", "valor": 2, "descripcion": "Separación entre el componente y su contorno de foco.", "ambitos": [] },
+        { "nombre": "target/min", "tipo": "FLOAT", "css": "--target-min", "valor": 44, "descripcion": "Tamaño mínimo del área de pulsación: 44 × 44 px.", "ambitos": ["WIDTH_HEIGHT"] },
+        { "nombre": "radius/control", "tipo": "FLOAT", "css": "--radius-control", "valor": 6, "descripcion": "Esquinas de botones y campos.", "ambitos": ["CORNER_RADIUS"] },
+        { "nombre": "radius/card", "tipo": "FLOAT", "css": "--radius-card", "valor": 12, "descripcion": "Esquinas de tarjetas y diálogos.", "ambitos": ["CORNER_RADIUS"] },
+        { "nombre": "font-size/small", "tipo": "FLOAT", "css": "--font-size-small", "valor": 14, "descripcion": "0.875rem", "ambitos": ["FONT_SIZE"] },
+        { "nombre": "font-size/body", "tipo": "FLOAT", "css": "--font-size-body", "valor": 16, "descripcion": "1rem", "ambitos": ["FONT_SIZE"] },
+        { "nombre": "font-size/heading-2", "tipo": "FLOAT", "css": "--font-size-heading-2", "valor": 24, "descripcion": "1.5rem", "ambitos": ["FONT_SIZE"] },
+        { "nombre": "font-size/heading-1", "tipo": "FLOAT", "css": "--font-size-heading-1", "valor": 36, "descripcion": "2.25rem", "ambitos": ["FONT_SIZE"] },
+        { "nombre": "space/6", "tipo": "FLOAT", "css": "--space-6", "valor": 48, "descripcion": "", "ambitos": ["GAP"] },
+        { "nombre": "space/7", "tipo": "FLOAT", "css": "--space-7", "valor": 64, "descripcion": "", "ambitos": ["GAP"] },
+        { "nombre": "space/8", "tipo": "FLOAT", "css": "--space-8", "valor": 96, "descripcion": "", "ambitos": ["GAP"] },
+        { "nombre": "font-size/display", "tipo": "FLOAT", "css": "--font-size-display", "valor": 72, "descripcion": "", "ambitos": ["FONT_SIZE"] }
+      ]
+    }
+  ],
+  "estilosDeTexto": [
+    { "nombre": "Título 1", "descripcion": "", "uso": "Título de página. Uno por pantalla.", "familia": "Inter", "estilo": "Bold", "peso": 700, "tamano": 36, "interlineado": "120%", "espaciado": "0%", "decoracion": "NONE", "variables": {} },
+    { "nombre": "Título 2", "descripcion": "", "uso": "Títulos de sección, de tarjeta y de diálogo.", "familia": "Inter", "estilo": "Semi Bold", "peso": 600, "tamano": 24, "interlineado": "120%", "espaciado": "0%", "decoracion": "NONE", "variables": {} },
+    { "nombre": "Cuerpo", "descripcion": "", "uso": "Texto general y descripciones.", "familia": "Inter", "estilo": "Regular", "peso": 400, "tamano": 16, "interlineado": "150%", "espaciado": "0%", "decoracion": "NONE", "variables": {} },
+    { "nombre": "Pequeño", "descripcion": "", "uso": "Notas, ayudas y metadatos.", "familia": "Inter", "estilo": "Regular", "peso": 400, "tamano": 14, "interlineado": "150%", "espaciado": "0%", "decoracion": "NONE", "variables": {} },
+    { "nombre": "Botón", "descripcion": "", "uso": "Etiquetas de botones y controles.", "familia": "Inter", "estilo": "Semi Bold", "peso": 600, "tamano": 16, "interlineado": "150%", "espaciado": "0%", "decoracion": "NONE", "variables": {} },
+    { "nombre": "Enlace", "descripcion": "Texto de los enlaces: Cuerpo con subrayado.", "uso": "Texto de los enlaces.", "familia": "Inter", "estilo": "Regular", "peso": 400, "tamano": 16, "interlineado": "150%", "espaciado": "0%", "decoracion": "UNDERLINE", "variables": { "fontSize": "font-size/body" } },
+    { "nombre": "Portada", "descripcion": "Solo para la portada del sistema.", "uso": "Solo en la portada del sistema.", "familia": "Inter", "estilo": "Bold", "peso": 700, "tamano": 72, "interlineado": "110%", "espaciado": "-2%", "decoracion": "NONE", "variables": { "fontSize": "font-size/display" } }
+  ]
+}

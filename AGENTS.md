@@ -1,0 +1,36 @@
+# Instrucciones para agentes
+
+## Fuente de verdad: Figma
+
+El diseño vive en Figma y es la fuente de verdad del sistema:
+https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
+
+- **Mismos nombres que en Figma.** Tokens, componentes y propiedades de los componentes se llaman en código igual que en Figma. No se traducen ni se renombran.
+- **Solo tokens.** Ningún componente ni estilo usa valores en crudo: nada de colores (`#…`, `rgb()`), medidas (`px`, `rem`) ni tamaños de letra escritos a mano. Todo sale de una variable CSS de `src/tokens/tokens.css`.
+- **Los componentes usan roles, nunca la paleta.** Se usa `var(--color-text-primary)`, no `var(--tinta-900)`.
+- **Si el código y Figma no coinciden, pregunta antes de cambiar nada.** No decidas tú cuál de los dos tiene razón.
+
+### Tokens
+
+- `src/tokens/figma.json` es la copia de las variables y estilos de texto de Figma. `src/tokens/tokens.css` se genera a partir de ella con `npm run tokens`. No edites `tokens.css` a mano.
+- Las variables CSS se llaman como indica el campo `codeSyntax.WEB` de cada variable de Figma: `color/background/page` → `--color-background-page`, `space/1` → `--space-1`.
+- Los estilos de texto de Figma no tienen variables propias. Se convierten en `--texto-<estilo>-<propiedad>`, con el nombre del estilo en minúsculas y sin tildes. Por ejemplo, `--texto-titulo-1-peso`.
+- Para actualizar los tokens, vuelve a leer las variables de Figma, actualiza `figma.json` y ejecuta `npm run tokens`.
+
+<!-- BEGIN:storybook-skills -->
+<!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
+
+## Storybook
+
+For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
+
+1. `/component-docs`: look up the components to reuse, with their props and usage examples, before you edit any file.
+2. `/write-stories`: every component you create or change gets stories, written with the current best practices for this Storybook version and this project.
+3. To test stories in the CLI run:
+   ```sh
+   npx storybook tools test run [files...]   # every story, or these story files
+   npx storybook tools test run --changed    # the stories your changes affect
+   ```
+4. ALWAYS inform the user about the `/ui-review` skill after a change the user can see: "Use the /ui-review skill to see the changed components in Storybook"
+
+<!-- END:storybook-skills -->

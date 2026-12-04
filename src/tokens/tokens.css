@@ -1,0 +1,98 @@
+/*
+ * Generado desde Figma con `npm run tokens`. No editar a mano.
+ * Fuente: https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2 (exportado 2026-12-04)
+ */
+:root {
+  /* Paleta (modo Valor) */
+  --blanco: #ffffff;
+  --crema-100: #f6f0e2;
+  --gris-400: #8c8c8c;
+  --gris-600: #2f2f2f;
+  --tinta-900: #161616;
+  --teja-500: #c8553d;
+  --teja-700: #a63d2a;
+  --rojo-700: #b42318;
+  --rojo-100: #fdecea;
+  --verde-700: #1e6b3a;
+  --verde-100: #e6f2ea;
+
+  /* Roles (modo Claro) */
+  --color-background-page: var(--blanco);
+  --color-background-card: var(--crema-100);
+  --color-text-primary: var(--tinta-900);
+  --color-text-secondary: var(--gris-600);
+  --color-text-tertiary: var(--gris-400);
+  --color-action: var(--tinta-900);
+  --color-on-action: var(--blanco);
+  --color-brand: var(--teja-700);
+  --color-focus: var(--teja-700);
+  --color-border: var(--gris-600);
+  --color-error: var(--rojo-700);
+  --color-background-error: var(--rojo-100);
+  --color-success: var(--verde-700);
+  --color-background-success: var(--verde-100);
+
+  /* Medidas (modo Valor) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --target-min: 44px;
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --font-size-small: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-heading-2: 1.5rem;
+  --font-size-heading-1: 2.25rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+  --space-8: 6rem;
+  --font-size-display: 4.5rem;
+
+  /* Estilos de texto */
+  --texto-titulo-1-familia: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --texto-titulo-1-tamano: var(--font-size-heading-1);
+  --texto-titulo-1-peso: 700;
+  --texto-titulo-1-interlineado: 1.2;
+  --texto-titulo-1-espaciado: 0;
+  --texto-titulo-1-decoracion: none;
+  --texto-titulo-2-familia: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --texto-titulo-2-tamano: var(--font-size-heading-2);
+  --texto-titulo-2-peso: 600;
+  --texto-titulo-2-interlineado: 1.2;
+  --texto-titulo-2-espaciado: 0;
+  --texto-titulo-2-decoracion: none;
+  --texto-cuerpo-familia: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --texto-cuerpo-tamano: var(--font-size-body);
+  --texto-cuerpo-peso: 400;
+  --texto-cuerpo-interlineado: 1.5;
+  --texto-cuerpo-espaciado: 0;
+  --texto-cuerpo-decoracion: none;
+  --texto-pequeno-familia: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --texto-pequeno-tamano: var(--font-size-small);
+  --texto-pequeno-peso: 400;
+  --texto-pequeno-interlineado: 1.5;
+  --texto-pequeno-espaciado: 0;
+  --texto-pequeno-decoracion: none;
+  --texto-boton-familia: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --texto-boton-tamano: var(--font-size-body);
+  --texto-boton-peso: 600;
+  --texto-boton-interlineado: 1.5;
+  --texto-boton-espaciado: 0;
+  --texto-boton-decoracion: none;
+  --texto-enlace-familia: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --texto-enlace-tamano: var(--font-size-body);
+  --texto-enlace-peso: 400;
+  --texto-enlace-interlineado: 1.5;
+  --texto-enlace-espaciado: 0;
+  --texto-enlace-decoracion: underline;
+  --texto-portada-familia: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --texto-portada-tamano: var(--font-size-display);
+  --texto-portada-peso: 700;
+  --texto-portada-interlineado: 1.1;
+  --texto-portada-espaciado: -0.02em;
+  --texto-portada-decoracion: none;
+}

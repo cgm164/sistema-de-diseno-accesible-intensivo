@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { EscalaDeEspacio, EjemplosDeEspacio, TablaDeMedidas } from './componentes/Medidas';
+
+<Meta title="Fundamentos/Espacio" />
+
+# Espacio
+
+Los espacios salen de una **escala corta con base de 4 px**: `space/1` a `space/8`. Cualquier separación, relleno o margen usa uno de estos valores.
+En código van en `rem`, así que crecen si la persona aumenta el tamaño de letra.
+
+<EscalaDeEspacio />
+
+## Variables
+
+<TablaDeMedidas prefijo="space/" />
+
+## Cómo repartir el espacio
+
+- **Dentro de un control** (botón, campo): `space/2` vertical, `space/3` horizontal y `space/2` entre icono y texto. Así lo hace el componente Botón en Figma.
+- **Entre elementos relacionados** (líneas de un mismo bloque): `space/1` o `space/2`.
+- **Dentro de tarjetas y diálogos**: `space/3` a `space/4`.
+- **Entre secciones de una página**: `space/6` o más.
+
+<EjemplosDeEspacio />

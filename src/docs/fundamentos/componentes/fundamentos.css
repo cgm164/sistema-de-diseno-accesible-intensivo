@@ -1,0 +1,318 @@
+/*
+ * Estilos de la documentación de Fundamentos.
+ * Igual que los componentes: solo tokens, ningún valor en crudo.
+ * Los multiplicadores (× 2, × 3…) escalan un token; no son medidas nuevas.
+ */
+
+.fd {
+  font-family: var(--texto-cuerpo-familia);
+  font-size: var(--texto-cuerpo-tamano);
+  line-height: var(--texto-cuerpo-interlineado);
+  color: var(--color-text-primary);
+  margin-block: var(--space-4) var(--space-6);
+}
+
+.fd * {
+  box-sizing: border-box;
+}
+
+/* ---------- Texto ---------- */
+.fd-titulo-2 {
+  font-family: var(--texto-titulo-2-familia);
+  font-size: var(--texto-titulo-2-tamano);
+  font-weight: var(--texto-titulo-2-peso);
+  line-height: var(--texto-titulo-2-interlineado);
+  margin: 0 0 var(--space-3);
+}
+
+.fd-nombre {
+  font-family: var(--texto-boton-familia);
+  font-size: var(--texto-boton-tamano);
+  font-weight: var(--texto-boton-peso);
+  line-height: var(--texto-boton-interlineado);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.fd-pequeno {
+  font-family: var(--texto-pequeno-familia);
+  font-size: var(--texto-pequeno-tamano);
+  line-height: var(--texto-pequeno-interlineado);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.fd-codigo {
+  font-family: var(--texto-pequeno-familia);
+  font-size: var(--font-size-small);
+}
+
+/* ---------- Rejillas y tarjetas ---------- */
+.fd-rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-8) * 2.5), 1fr));
+  gap: var(--space-4);
+}
+
+.fd-rejilla--ancha {
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--space-8) * 3.5), 1fr));
+}
+
+.fd-tarjeta {
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fd-grupo + .fd-grupo {
+  margin-top: var(--space-6);
+}
+
+/* ---------- Muestras de color ---------- */
+.fd-muestra {
+  height: var(--space-8);
+  border-radius: var(--radius-control);
+}
+
+.fd-cadena {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.fd-dato {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+}
+
+.fd-dato dt {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+}
+
+.fd-dato dd {
+  margin: 0;
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Contraste ---------- */
+.fd-contraste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fd-par {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.fd-par__muestra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-control);
+  font-weight: var(--texto-boton-peso);
+}
+
+.fd-insignia {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-small);
+  line-height: var(--texto-pequeno-interlineado);
+}
+
+.fd-insignia--si {
+  background: var(--color-background-success);
+  color: var(--color-success);
+}
+
+.fd-insignia--no {
+  background: var(--color-background-error);
+  color: var(--color-error);
+}
+
+.fd-insignia--neutra {
+  background: var(--color-background-page);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Botón de copiar ---------- */
+.fd-copiar {
+  font: inherit;
+  font-family: var(--texto-pequeno-familia);
+  font-size: var(--font-size-small);
+  color: var(--color-text-primary);
+  background: var(--color-background-page);
+  border: 0;
+  border-radius: var(--radius-control);
+  padding: 0 var(--space-2);
+  min-height: var(--target-min);
+  cursor: pointer;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.fd-copiar:hover {
+  color: var(--color-brand);
+}
+
+.fd :focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---------- Tablas ---------- */
+.fd-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-small);
+}
+
+.fd-tabla th {
+  text-align: start;
+  font-weight: var(--texto-boton-peso);
+  color: var(--color-text-secondary);
+  padding: var(--space-2);
+  background: var(--color-background-card);
+}
+
+.fd-tabla td {
+  padding: var(--space-2);
+  vertical-align: top;
+}
+
+.fd-tabla tr:nth-child(even) td {
+  background: var(--color-background-card);
+}
+
+/* ---------- Tipografía ---------- */
+.fd-estilo {
+  display: grid;
+  grid-template-columns: minmax(calc(var(--space-8) * 2.5), 1fr) 2fr;
+  gap: var(--space-4);
+  align-items: center;
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+}
+
+.fd-estilo + .fd-estilo {
+  margin-top: var(--space-3);
+}
+
+.fd-estilo__muestra {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Espacio y forma ---------- */
+.fd-escala {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fd-escala__fila {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) * 1.5) calc(var(--space-8) * 1.25) 1fr;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.fd-barra {
+  height: var(--space-3);
+  background: var(--color-brand);
+  border-radius: var(--radius-control);
+}
+
+.fd-forma {
+  width: var(--space-8);
+  height: var(--space-8);
+  background: var(--color-action);
+  flex: none;
+}
+
+.fd-fila {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* ---------- Ejemplos ---------- */
+.fd-ejemplo-tarjeta {
+  background: var(--color-background-card);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.fd-ejemplo-aviso {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+}
+
+.fd-demo-control {
+  font-family: var(--texto-boton-familia);
+  font-size: var(--texto-boton-tamano);
+  font-weight: var(--texto-boton-peso);
+  line-height: var(--texto-boton-interlineado);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  border: 0;
+  background: var(--color-action);
+  color: var(--color-on-action);
+  cursor: pointer;
+}
+
+.fd-demo-control--siempre {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.fd-objetivo {
+  position: relative;
+  width: var(--target-min);
+  height: var(--target-min);
+  border-radius: var(--radius-control);
+  background: var(--color-background-card);
+  outline: var(--focus-width) dashed var(--color-border);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.fd-objetivo__icono {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-action);
+}
+
+.fd-aviso {
+  background: var(--color-background-error);
+  color: var(--color-error);
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+  margin-block: var(--space-3);
+}
