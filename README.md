@@ -65,10 +65,24 @@ Storybook se abre en http://localhost:6006.
 
 Para que el workflow pueda abrir esa PR, en GitHub activa Settings → Actions → General → «Allow GitHub Actions to create and approve pull requests».
 
+## Sincronización diaria con Figma
+
+Cada día a las 9:00, una tarea programada de Claude en el Mac de Carlos comprueba si Figma ha cambiado (variables, estilos de texto y propiedades de las componentes) y, si ha cambiado, sigue la skill [`/sincronizar-figma`](.claude/skills/sincronizar-figma/SKILL.md):
+
+1. Lleva los cambios al código en una PR con la etiqueta `sincronizacion-figma`.
+2. La revisa (revisión de código, contraste WCAG 2.2 AA, lint, build y pruebas de Storybook).
+3. Si no rompe nada, la fusiona y fusiona la PR **Versión nueva**, que publica el paquete.
+
+Lo que rompe algo (eliminaciones, renombrados, cambios de tipo), las componentes nuevas y cualquier contraste que empeore se quedan en una PR con la etiqueta `necesita-revision`. Las componentes nuevas abren además una issue con la etiqueta `componente-nueva`.
+
+Para ver qué ha cambiado sin tocar nada: `node scripts/sincronizar-figma.mjs fundamentos|componentes <salida de Figma>` (ver la skill).
+
 ## Estructura
 
 - `src/tokens/figma.json`: copia de las variables y estilos de texto de Figma.
 - `src/tokens/tokens.css`: variables CSS generadas. No se edita a mano.
+- `src/ui/figma-componentes.json`: foto de las componentes de Figma y sus propiedades, para detectar cambios.
+- `scripts/sincronizar-figma.mjs` y `scripts/figma/`: lectura de Figma y comparación con el código.
 - `src/docs/fundamentos/`: documentación de color, tipografía, espacio, forma, foco y accesibilidad.
 - `src/ui/`: componentes de la librería. `src/ui/index.ts` decide qué se publica.
 - `src/index.ts`: entrada del paquete publicado.

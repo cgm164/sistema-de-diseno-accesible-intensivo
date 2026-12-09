@@ -21,6 +21,12 @@ https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
 
 - Para crear una componente nueva en Figma (maestro, página `↳` y ficha del componente), usa la skill `/nueva-componente-figma`.
 
+### Sincronización diaria con Figma
+
+- Cada día a las 9:00 una tarea programada en el Mac de Carlos sigue la skill `/sincronizar-figma`: lee Figma, lleva los cambios al código en una PR, la revisa, la fusiona y publica la versión.
+- Es la única excepción a «si el código y Figma no coinciden, pregunta»: para cambios que no rompen nada (ni eliminaciones, ni renombrados, ni componentes nuevas, ni contraste que empeore), manda Figma. Lo demás queda en una PR con la etiqueta `necesita-revision`.
+- `src/ui/figma-componentes.json` es la foto de las componentes de Figma y sus propiedades. La escribe `node scripts/sincronizar-figma.mjs componentes`; no la edites a mano salvo el campo `codigo`.
+
 ### Componentes nuevas en código
 
 - Para pasar a código una componente que ya está en Figma (componente React, historias y ficha en Storybook), usa la skill `/nueva-componente-codigo`. Antes de escribir código investiga su patrón en el ARIA Authoring Practices Guide (APG) del W3C y los criterios WCAG 2.2 AA, y deja un contrato de accesibilidad con una prueba por cada línea.
