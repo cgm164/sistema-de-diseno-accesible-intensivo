@@ -1,6 +1,6 @@
 {
   "name": "@cgm164/sistema-diseno",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sistema de diseño accesible: componentes React y tokens de Figma.",
   "license": "UNLICENSED",
   "type": "module",
