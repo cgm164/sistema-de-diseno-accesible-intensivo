@@ -1,0 +1,39 @@
+name: Publicar
+
+# Con changesets pendientes en main, abre o actualiza la PR «Versión nueva».
+# Al fusionar esa PR, publica la versión en GitHub Packages y crea su tag.
+on:
+  push:
+    branches: [main]
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  packages: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@cgm164'
+
+      - run: npm ci
+
+      - uses: changesets/action@v1
+        with:
+          title: Versión nueva
+          commit: Versión nueva
+          version: npx changeset version
+          publish: npm run release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

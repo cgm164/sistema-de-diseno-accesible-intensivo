@@ -7,4 +7,13 @@ import { Meta } from '@storybook/addon-docs/blocks';
 Librería de componentes en React. El diseño vive en Figma y es la fuente de verdad: los nombres de tokens, componentes y propiedades son los mismos aquí y allí.
 
 - **[Fundamentos](?path=/docs/fundamentos-introducción--docs)**: color, tipografía, espacio, forma y foco.
-- **Componentes**: cada uno vive en `src/components/<Nombre>/`, con su código, estilos e historias.
+- **Componentes**: cada una vive en `src/ui/<Nombre>/`, con su código, estilos e historias.
+
+## Instalación
+
+Se publica en GitHub Packages como `@cgm164/sistema-diseno`. Los pasos para configurar el token están en el README del repositorio.
+
+```tsx
+import '@cgm164/sistema-diseno/estilos.css';
+import { Casilla } from '@cgm164/sistema-diseno';
+```
