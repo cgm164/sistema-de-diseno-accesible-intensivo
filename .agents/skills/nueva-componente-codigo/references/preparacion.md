@@ -38,8 +38,8 @@ Ninguna historia puede bajarlo a `'todo'` ni a `'off'` ni desactivar reglas de a
 
 ## 4. Carpeta `src/ui` y su sección en Storybook
 
-- `src/ui/index.ts` existe y exporta cada componente (`export { Boton } from './Boton/Boton';`). La ficha de Figma dice `import { NombreCodigo } from './ui'`.
-- `src/index.ts` también la reexporta: `export * from './ui';`.
+- `src/ui/index.ts` existe y exporta cada componente (`export { Boton } from './Boton/Boton.tsx';`, con extensión: los tipos publicados la necesitan). La ficha de Figma dice `import { NombreCodigo } from './ui'`.
+- `src/index.ts` también la reexporta: `export * from './ui/index.ts';`.
 - En `.storybook/main.ts`, las componentes salen bajo «Componentes» y los MDX de `src/ui` no se cargan dos veces:
 
   ```ts

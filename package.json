@@ -1,24 +1,53 @@
 {
-  "name": "sistema-diseno",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@cgm164/sistema-diseno",
+  "version": "0.1.0",
+  "description": "Sistema de diseño accesible: componentes React y tokens de Figma.",
+  "license": "UNLICENSED",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cgm164/sistema-de-diseno-accesible-intensivo.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./estilos.css": "./dist/estilos.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "vite build && tsc -p tsconfig.lib.json && node scripts/preparar-dist.mjs",
+    "prepublishOnly": "npm run build",
     "lint": "oxlint",
-    "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "tokens": "node scripts/tokens.mjs"
+    "tokens": "node scripts/tokens.mjs",
+    "changeset": "changeset",
+    "release": "changeset publish"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
-    "react": "^19.3.1",
-    "react-aria-components": "^1.23.0",
-    "react-dom": "^19.3.1"
+    "react-aria-components": "^1.23.0"
   },
   "devDependencies": {
+    "@changesets/cli": "^3.1.0",
     "@chromatic-com/storybook": "^5.6.1",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",
@@ -27,14 +56,16 @@
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@~7.0.2",
     "@vitejs/plugin-react": "^6.3.0",
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "latest",
     "oxlint": "^1.94.0",
     "playwright": "^1.65.2",
+    "react": "^19.3.1",
     "react-docgen": "^8.0.2",
+    "react-dom": "^19.3.1",
     "storybook": "^11.0.2",
-    "@typescript/native": "npm:typescript@~7.0.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"

@@ -104,4 +104,5 @@ Sigue [documentacion.md](references/documentacion.md). El MDX tiene las seccione
 1. Ejecuta `npx storybook tools test run src/ui/<NombreCodigo>`, que pasa las pruebas de interacción y axe. Todo debe quedar en verde. Si algo falla, arregla la componente, nunca la prueba ni la regla de axe.
 2. **Matriz de trazabilidad**: una fila por línea del contrato con la historia o prueba que la cubre, o «Revisión manual» con el motivo. Siempre quedan en manual la prueba con lector de pantalla (VoiceOver y NVDA), el zoom al 200 % (WCAG 1.4.4) y el reflujo a 320 px (WCAG 1.4.10), salvo que una historia los pruebe.
 3. Resumen al usuario: archivos creados, enlace a la página de Figma, la matriz, las diferencias con Figma y cómo se resolvieron, y lo pendiente. La ficha queda en **Borrador · 0.1** hasta que el usuario la apruebe después de la revisión manual.
-4. Recuérdale: «Usa la skill /ui-review para ver las componentes cambiadas en Storybook».
+4. Crea un changeset `minor` para la componente nueva (`.changeset/<nombre-codigo>.md`, con el texto «Componente <NombreCodigo>») y comprueba que `npm run build` pasa.
+5. Recuérdale: «Usa la skill /ui-review para ver las componentes cambiadas en Storybook».

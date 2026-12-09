@@ -8,7 +8,7 @@ src/ui/<NombreCodigo>/
   <NombreCodigo>.css
   <NombreCodigo>.stories.tsx
   <NombreCodigo>.mdx
-src/ui/index.ts          ← export { <NombreCodigo> } from './<NombreCodigo>/<NombreCodigo>';
+src/ui/index.ts          ← export { <NombreCodigo> } from './<NombreCodigo>/<NombreCodigo>.tsx';
 ```
 
 `<NombreCodigo>` es el «Nombre en código» de la ficha de Figma (tarjeta «En código»), en PascalCase y sin tildes: `CampoTexto`, `Boton`, `TarjetaProducto`.

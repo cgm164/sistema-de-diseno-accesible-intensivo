@@ -8,6 +8,20 @@ import { playwright } from '@vitest/browser-playwright';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Build de la librería que se publica en GitHub Packages como @cgm164/sistema-diseno.
+  build: {
+    lib: {
+      entry: path.join(import.meta.dirname, 'src/index.ts'),
+      formats: ['es'],
+      fileName: 'index',
+      cssFileName: 'estilos',
+    },
+    cssCodeSplit: false,
+    rolldownOptions: {
+      // Dependencias y peers: las instala la app que consume la librería, no se empaquetan.
+      external: [/^react($|\/)/, /^react-dom($|\/)/, /^react-aria-components($|\/)/, /^@fontsource-variable\//],
+    },
+  },
   test: {
     // Mientras no haya historias de componentes, no fallar por no encontrar tests.
     passWithNoTests: true,

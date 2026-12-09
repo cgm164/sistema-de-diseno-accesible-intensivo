@@ -25,6 +25,13 @@ https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
 
 - Para pasar a código una componente que ya está en Figma (componente React, historias y ficha en Storybook), usa la skill `/nueva-componente-codigo`. Antes de escribir código investiga su patrón en el ARIA Authoring Practices Guide (APG) del W3C y los criterios WCAG 2.2 AA, y deja un contrato de accesibilidad con una prueba por cada línea.
 
+## Publicación
+
+- La librería se publica en GitHub Packages como `@cgm164/sistema-diseno`. Lo que se publica es lo que exporta `src/index.ts` (a través de `src/ui/index.ts`), más `estilos.css` y `tokens.css`.
+- Los imports de `src/index.ts` y `src/ui/index.ts` llevan la extensión (`./Casilla/Casilla.tsx`): los tipos publicados la necesitan.
+- Todo cambio en componentes, estilos o tokens lleva un changeset (`npx changeset`): patch para arreglos, minor para algo nuevo, major si obliga a cambiar el código de quien la usa. No cambies la versión de `package.json` a mano.
+- Antes de cerrar, `npm run build` tiene que pasar.
+
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
