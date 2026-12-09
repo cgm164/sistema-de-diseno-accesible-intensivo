@@ -1,0 +1,392 @@
+{
+  "archivo": "https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2",
+  "exportado": "2026-12-09",
+  "componentes": [
+    {
+      "nombre": "Icono/Cerrar",
+      "id": "2:5",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "Cerrar. Decorativo dentro de un botón: el nombre accesible lo pone el botón («Cerrar»).",
+      "propiedades": {}
+    },
+    {
+      "nombre": "Icono/Papelera",
+      "id": "2:8",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "Quitar o borrar. Decorativo si el botón tiene texto.",
+      "propiedades": {}
+    },
+    {
+      "nombre": "Botón",
+      "id": "2:33",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT_SET",
+      "codigo": "Boton",
+      "descripcion": "Botón del sistema. En código es un &lt;button&gt; de verdad.\n\nVariante Principal: la acción principal de cada vista (color/action con texto color/on-action). Secundario: el resto (fondo color/background/page, borde color/border).\n\nÁrea de pulsación mínima: target/min (44 × 44 px).\nFoco: contorno de focus/width (3 px) en color/focus, separado focus/offset (2 px) del botón.\nDesactivado: no recibe foco ni responde.\n\nSi solo lleva icono, el botón necesita un nombre accesible (en código, la propiedad label). El icono es decorativo cuando hay texto.",
+      "propiedades": {
+        "Texto": {
+          "tipo": "TEXT",
+          "porDefecto": "Botón"
+        },
+        "Mostrar texto": {
+          "tipo": "BOOLEAN",
+          "porDefecto": true
+        },
+        "Mostrar icono": {
+          "tipo": "BOOLEAN",
+          "porDefecto": false
+        },
+        "Icono": {
+          "tipo": "INSTANCE_SWAP",
+          "porDefecto": "2:8"
+        },
+        "Variante": {
+          "tipo": "VARIANT",
+          "porDefecto": "Principal",
+          "valores": [
+            "Principal",
+            "Secundario"
+          ]
+        },
+        "Estado": {
+          "tipo": "VARIANT",
+          "porDefecto": "Normal",
+          "valores": [
+            "Normal",
+            "Foco",
+            "Desactivado"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Diálogo de confirmación",
+      "id": "3:2",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "Patrón «Confirmar una acción» (lección 6.10). Antes de una acción que no se puede deshacer: quitar de la cesta, retirar una puja, borrar una dirección.\n\nEl título es la pregunta con el nombre de la obra. Los botones dicen la acción, nunca «Sí» y «No».\n\nAl abrirse, el foco está en «Mantener en la cesta» (por eso se dibuja con el estado Foco). Escape y el botón «Cerrar» cierran sin hacer la acción; al cerrar, el foco vuelve al botón que lo abrió. Lo de detrás no responde mientras está abierto.\n\nEspecificación completa: docs/specs/dialogo-confirmar.md",
+      "propiedades": {
+        "Título": {
+          "tipo": "TEXT",
+          "porDefecto": "¿Quitar «Arco» de tu cesta?"
+        },
+        "Texto": {
+          "tipo": "TEXT",
+          "porDefecto": "Arco, de Lucía Vera · 1.340 €. Es una pieza única: si la quitas, otra persona podrá comprarla."
+        }
+      }
+    },
+    {
+      "nombre": "Icono/Menos",
+      "id": "281:13",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "",
+      "propiedades": {}
+    },
+    {
+      "nombre": "Icono/Más",
+      "id": "281:17",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "",
+      "propiedades": {}
+    },
+    {
+      "nombre": "Icono/Correcto",
+      "id": "281:20",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "",
+      "propiedades": {}
+    },
+    {
+      "nombre": "Icono/Alerta",
+      "id": "281:25",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "",
+      "propiedades": {}
+    },
+    {
+      "nombre": "Icono/Información",
+      "id": "286:47",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "",
+      "propiedades": {}
+    },
+    {
+      "nombre": "Icono/Flecha derecha",
+      "id": "286:52",
+      "pagina": "Componentes",
+      "tipo": "COMPONENT",
+      "codigo": null,
+      "descripcion": "",
+      "propiedades": {}
+    },
+    {
+      "nombre": "Botón de peligro",
+      "id": "281:63",
+      "pagina": "↳ Botón",
+      "tipo": "COMPONENT_SET",
+      "codigo": "Boton",
+      "descripcion": "Botón para acciones que destruyen algo y no se pueden deshacer. En código: Boton con variante de peligro (Button de React Aria).",
+      "propiedades": {
+        "Texto": {
+          "tipo": "TEXT",
+          "porDefecto": "Quitar"
+        },
+        "Mostrar icono": {
+          "tipo": "BOOLEAN",
+          "porDefecto": false
+        },
+        "Estado": {
+          "tipo": "VARIANT",
+          "porDefecto": "Normal",
+          "valores": [
+            "Normal",
+            "Foco",
+            "Sobre",
+            "Desactivado"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Campo de cantidad",
+      "id": "281:57",
+      "pagina": "↳ Campo de cantidad",
+      "tipo": "COMPONENT_SET",
+      "codigo": "CampoCantidad",
+      "descripcion": "Sube o baja las unidades de una obra. En código: CampoCantidad (NumberField de React Aria).",
+      "propiedades": {
+        "Valor": {
+          "tipo": "TEXT",
+          "porDefecto": "2"
+        },
+        "Estado": {
+          "tipo": "VARIANT",
+          "porDefecto": "Normal",
+          "valores": [
+            "Normal",
+            "Foco",
+            "Mínimo alcanzado",
+            "Sobre",
+            "Máximo alcanzado",
+            "Desactivado"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Aviso",
+      "id": "281:80",
+      "pagina": "↳ Aviso",
+      "tipo": "COMPONENT_SET",
+      "codigo": "Aviso",
+      "descripcion": "Cuenta el resultado de una acción sin mover el foco. En código: Aviso (región viva de estado).",
+      "propiedades": {
+        "Texto": {
+          "tipo": "TEXT",
+          "porDefecto": "Arco quitado de la cesta"
+        },
+        "Se puede cerrar": {
+          "tipo": "BOOLEAN",
+          "porDefecto": true
+        },
+        "Tipo": {
+          "tipo": "VARIANT",
+          "porDefecto": "Éxito",
+          "valores": [
+            "Éxito",
+            "Error",
+            "Información"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Enlace",
+      "id": "281:86",
+      "pagina": "↳ Enlace",
+      "tipo": "COMPONENT_SET",
+      "codigo": "Enlace",
+      "descripcion": "Lleva a otra página o a otra parte de la misma. En código: Enlace (Link de React Aria).",
+      "propiedades": {
+        "Texto": {
+          "tipo": "TEXT",
+          "porDefecto": "Seguir comprando"
+        },
+        "Estado": {
+          "tipo": "VARIANT",
+          "porDefecto": "Normal",
+          "valores": [
+            "Normal",
+            "Foco",
+            "Sobre",
+            "Visitado"
+          ]
+        },
+        "Tipo": {
+          "tipo": "VARIANT",
+          "porDefecto": "En línea",
+          "valores": [
+            "En línea",
+            "Independiente"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Casilla",
+      "id": "281:99",
+      "pagina": "↳ Casilla",
+      "tipo": "COMPONENT_SET",
+      "codigo": "Casilla",
+      "descripcion": "Activa o desactiva una opción que no depende de otras. En código: Casilla (Checkbox de React Aria).",
+      "propiedades": {
+        "Etiqueta": {
+          "tipo": "TEXT",
+          "porDefecto": "Es para regalo"
+        },
+        "Texto de error": {
+          "tipo": "TEXT",
+          "porDefecto": "Marca la casilla para continuar"
+        },
+        "Marca": {
+          "tipo": "VARIANT",
+          "porDefecto": "Sin marcar",
+          "valores": [
+            "Sin marcar",
+            "Marcada",
+            "Indeterminada"
+          ]
+        },
+        "Estado": {
+          "tipo": "VARIANT",
+          "porDefecto": "Normal",
+          "valores": [
+            "Normal",
+            "Foco",
+            "Desactivada",
+            "Error"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Tarjeta de producto en la cesta",
+      "id": "295:19",
+      "pagina": "↳ Tarjeta de producto",
+      "tipo": "COMPONENT_SET",
+      "codigo": null,
+      "descripcion": "Una obra en la cesta: miniatura, datos, cantidad y botón de quitar. Se compone con CampoCantidad y Boton.",
+      "propiedades": {
+        "Título": {
+          "tipo": "TEXT",
+          "porDefecto": "Arco"
+        },
+        "Autoría": {
+          "tipo": "TEXT",
+          "porDefecto": "Lucía Vera"
+        },
+        "Precio": {
+          "tipo": "TEXT",
+          "porDefecto": "1.340 €"
+        },
+        "Miniatura": {
+          "tipo": "VARIANT",
+          "porDefecto": "Con miniatura",
+          "valores": [
+            "Con miniatura",
+            "Sin miniatura"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Campo de texto",
+      "id": "355:35",
+      "pagina": "↳ Campo de texto",
+      "tipo": "COMPONENT_SET",
+      "codigo": "CampoTexto",
+      "descripcion": "Recoge un dato corto que quien compra escribe, como su correo o su código postal. En código: CampoTexto (TextField de React Aria).",
+      "propiedades": {
+        "Etiqueta": {
+          "tipo": "TEXT",
+          "porDefecto": "Correo electrónico"
+        },
+        "Valor": {
+          "tipo": "TEXT",
+          "porDefecto": "ana@correo.es"
+        },
+        "Ayuda": {
+          "tipo": "TEXT",
+          "porDefecto": "Te enviamos aquí el recibo"
+        },
+        "Error": {
+          "tipo": "TEXT",
+          "porDefecto": "Escribe un correo con @, por ejemplo ana@correo.es"
+        },
+        "Con ayuda": {
+          "tipo": "BOOLEAN",
+          "porDefecto": true
+        },
+        "Estado": {
+          "tipo": "VARIANT",
+          "porDefecto": "Normal",
+          "valores": [
+            "Normal",
+            "Sobre",
+            "Foco",
+            "Error",
+            "Desactivado"
+          ]
+        }
+      }
+    },
+    {
+      "nombre": "Deslizador",
+      "id": "448:142",
+      "pagina": "↳ Deslizador",
+      "tipo": "COMPONENT_SET",
+      "codigo": "Deslizador",
+      "descripcion": "Elige un valor o un rango dentro de unos límites, como el precio de una obra. En código: Deslizador (Slider de React Aria).",
+      "propiedades": {
+        "Rango": {
+          "tipo": "BOOLEAN",
+          "porDefecto": false
+        },
+        "Etiqueta": {
+          "tipo": "TEXT",
+          "porDefecto": "Precio"
+        },
+        "Valor": {
+          "tipo": "TEXT",
+          "porDefecto": "Hasta 120 €"
+        },
+        "Estado": {
+          "tipo": "VARIANT",
+          "porDefecto": "Normal",
+          "valores": [
+            "Normal",
+            "Sobre",
+            "Foco",
+            "Desactivado"
+          ]
+        }
+      }
+    }
+  ]
+}
