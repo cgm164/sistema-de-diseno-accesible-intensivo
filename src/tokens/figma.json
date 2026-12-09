@@ -1,6 +1,6 @@
 {
   "archivo": "https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2",
-  "exportado": "2026-12-04",
+  "exportado": "2026-12-09",
   "colecciones": [
     {
       "nombre": "Paleta",
@@ -9,7 +9,7 @@
         { "nombre": "blanco", "tipo": "COLOR", "css": "--blanco", "valor": "#ffffff", "descripcion": "", "ambitos": [] },
         { "nombre": "crema-100", "tipo": "COLOR", "css": "--crema-100", "valor": "#f6f0e2", "descripcion": "", "ambitos": [] },
         { "nombre": "gris-400", "tipo": "COLOR", "css": "--gris-400", "valor": "#8c8c8c", "descripcion": "", "ambitos": [] },
-        { "nombre": "gris-600", "tipo": "COLOR", "css": "--gris-600", "valor": "#2f2f2f", "descripcion": "", "ambitos": [] },
+        { "nombre": "gris-600", "tipo": "COLOR", "css": "--gris-600", "valor": "#595959", "descripcion": "", "ambitos": [] },
         { "nombre": "tinta-900", "tipo": "COLOR", "css": "--tinta-900", "valor": "#161616", "descripcion": "", "ambitos": [] },
         { "nombre": "teja-500", "tipo": "COLOR", "css": "--teja-500", "valor": "#c8553d", "descripcion": "", "ambitos": [] },
         { "nombre": "teja-700", "tipo": "COLOR", "css": "--teja-700", "valor": "#a63d2a", "descripcion": "", "ambitos": [] },
