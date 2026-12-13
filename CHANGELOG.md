@@ -1,5 +1,11 @@
 # @cgm164/sistema-diseno
 
+## 0.2.0
+
+### Minor Changes
+
+- b1a4414: Documentación para agentes dentro del paquete: `dist/docs/` (índice, una ficha en Markdown por componente con props, ejemplos y contrato de accesibilidad, fundamentos, tokens y `componentes.json`) y la CLI `npx sistema-diseno` (`agentes`, `docs list`, `docs show`). Se genera de Storybook y Figma en cada versión.
+
 ## 0.1.1
 
 ### Patch Changes
