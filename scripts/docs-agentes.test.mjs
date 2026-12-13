@@ -76,7 +76,7 @@ test('CLI: docs list, docs show y el bloque de AGENTS.md (idempotente)', () => {
 
   const proyecto = mkdtempSync(join(tmpdir(), 'consumidor-'));
   writeFileSync(join(proyecto, 'AGENTS.md'), '# Mi proyecto\n\nReglas mías.\n');
-  correr(['agentes'], proyecto);
+  correr(['agentes', '--claude'], proyecto);
   const primera = readFileSync(join(proyecto, 'AGENTS.md'), 'utf8');
   assert.match(primera, /^# Mi proyecto\n\nReglas mías\.\n\n<!-- BEGIN:sistema-diseno -->/);
   assert.match(primera, /node_modules\/@cgm164\/sistema-diseno\/dist\/docs\/index\.md/);

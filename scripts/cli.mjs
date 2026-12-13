@@ -32,7 +32,7 @@ else if (orden === 'docs' && sub === 'list') process.stdout.write(leer('index.md
 else if (orden === 'docs' && sub === 'show' && nombre) process.stdout.write(leer(buscar(nombre)));
 else {
   console.log(`Uso:
-  npx sistema-diseno agentes               añade o actualiza el bloque del sistema en AGENTS.md
+  npx sistema-diseno agentes [--claude]    añade o actualiza el bloque del sistema en AGENTS.md
   npx sistema-diseno docs list             índice de la documentación
   npx sistema-diseno docs show <nombre>    ficha de una componente (Casilla) o fundamento (Roles, tokens)`);
   process.exitCode = orden ? 1 : 0;
@@ -62,7 +62,7 @@ function ponerBloque(ruta) {
   const actual = existsSync(ruta) ? readFileSync(ruta, 'utf8') : '';
   const patron = new RegExp(`${INICIO}[\\s\\S]*?${FIN}`);
   const nuevo = patron.test(actual)
-    ? actual.replace(patron, bloque)
+    ? actual.replace(patron, () => bloque)
     : `${actual}${actual && !actual.endsWith('\n\n') ? (actual.endsWith('\n') ? '\n' : '\n\n') : ''}${bloque}\n`;
   if (nuevo === actual) return 'sin cambios';
   writeFileSync(ruta, nuevo);
@@ -75,11 +75,14 @@ function agentes() {
   console.log(`AGENTS.md: ${ponerBloque(agentsMd)}`);
 
   // Claude Code lee CLAUDE.md. Si existe y no importa AGENTS.md, el bloque va también ahí.
+  // Si no existe, solo se crea con --claude: no se añaden archivos que nadie ha pedido.
   const claudeMd = join(raiz, 'CLAUDE.md');
   if (existsSync(claudeMd) && !/^@AGENTS\.md\s*$/m.test(readFileSync(claudeMd, 'utf8'))) {
     console.log(`CLAUDE.md: ${ponerBloque(claudeMd)}`);
-  } else if (!existsSync(claudeMd)) {
+  } else if (!existsSync(claudeMd) && process.argv.includes('--claude')) {
     writeFileSync(claudeMd, '@AGENTS.md\n');
     console.log('CLAUDE.md: creado (importa AGENTS.md)');
+  } else if (!existsSync(claudeMd)) {
+    console.log('Si usas Claude Code, ejecuta con --claude para crear un CLAUDE.md que importe AGENTS.md.');
   }
 }

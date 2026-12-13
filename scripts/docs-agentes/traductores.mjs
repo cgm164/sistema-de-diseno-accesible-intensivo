@@ -92,6 +92,8 @@ export function traductoresDeFicha({ nombre, manifiesto, recoger }) {
       const incluidas = new Set(include ?? manifiesto.props.map((p) => p.nombre));
       const mostradas = manifiesto.props.filter((p) => p.propia || incluidas.has(p.nombre));
       const otras = manifiesto.props.filter((p) => !mostradas.includes(p)).map((p) => `\`${p.nombre}\``);
+      // Props que la ficha incluye pero el manifiesto no trae (atributos HTML del input, como name).
+      const sinTipo = [...incluidas].filter((n) => !manifiesto.props.some((p) => p.nombre === n));
       recoger({ props: manifiesto.props });
       return [
         tabla(
@@ -103,6 +105,7 @@ export function traductoresDeFicha({ nombre, manifiesto, recoger }) {
             celda(p.propia ? p.descripcion : `${p.descripcion} *(de React Aria: ${p.origen})*`),
           ]),
         ),
+        sinTipo.length && `También acepta: ${sinTipo.map((n) => `\`${n}\``).join(', ')} (de React Aria, como en el input HTML).`,
         otras.length && `Otras props heredadas de React Aria: ${otras.join(', ')}.`,
       ]
         .filter(Boolean)

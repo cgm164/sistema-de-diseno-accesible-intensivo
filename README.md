@@ -44,7 +44,7 @@ El paquete lleva su documentación para los agentes de programación (Claude Cod
 - CLI:
 
   ```bash
-  npx sistema-diseno agentes            # añade al AGENTS.md del proyecto un bloque que apunta a las docs (una vez)
+  npx sistema-diseno agentes            # añade al AGENTS.md del proyecto un bloque que apunta a las docs (una vez; --claude crea también CLAUDE.md)
   npx sistema-diseno docs list          # índice
   npx sistema-diseno docs show Casilla  # ficha de una componente
   ```

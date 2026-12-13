@@ -64,7 +64,9 @@ function limpiarFragmento(historia) {
  */
 function conAuxiliares(codigo, fuente, exportadas) {
   const declaraciones = new Map();
-  for (const m of fuente.matchAll(/^(?:\/\*\*[^\n]*\*\/\n)?(?:function (\w+)\b[\s\S]*?^\}|const (\w+) = [^\n]*;)$/gm)) {
+  const declaracion =
+    /^(?:\/\*\*(?:(?!\*\/)[\s\S])*\*\/\n)?(?:function (\w+)\b[\s\S]*?^\}|const (\w+) = (?:[^\n]*;|[[{(]\n[\s\S]*?^[\]})];))$/gm;
+  for (const m of fuente.matchAll(declaracion)) {
     const nombre = m[1] ?? m[2];
     if (nombre !== 'meta') declaraciones.set(nombre, m[0]);
   }

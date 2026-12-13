@@ -3,7 +3,7 @@
 // fichas MDX, contratos de accesibilidad, figma.json) y del manifiesto que crea `storybook build`.
 //
 //   node scripts/docs-agentes.mjs [--storybook <dir de storybook build>] [--salida <dir>]
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import { parseArgs } from 'node:util';
 import { runnerImport } from 'vite';
@@ -18,6 +18,10 @@ const { values: args } = parseArgs({
     salida: { type: 'string', default: join(raiz, 'dist/docs') },
   },
 });
+
+// rmSync borra la carpeta de salida: solo se acepta una subcarpeta de dist/.
+const enDist = relative(join(raiz, 'dist'), args.salida);
+if (!enDist || enDist.startsWith('..')) throw new Error(`--salida tiene que ser una subcarpeta de dist/ (${args.salida})`);
 
 const paquete = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8'));
 const figmaComponentes = JSON.parse(readFileSync(join(raiz, 'src/ui/figma-componentes.json'), 'utf8'));
@@ -39,6 +43,16 @@ const exportadas = [...readFileSync(join(raiz, 'src/ui/index.ts'), 'utf8').match
 )].map((m) => m[1]);
 if (!exportadas.length) throw new Error('src/ui/index.ts no exporta ninguna componente');
 
+// El manifiesto lo crea `storybook build`; si es más viejo que src/, las docs saldrían desfasadas.
+const rutaManifiesto = join(args.storybook, 'manifests/components.json');
+if (existsSync(rutaManifiesto)) {
+  const masNuevo = Math.max(
+    ...readdirSync(join(raiz, 'src'), { recursive: true }).map((f) => statSync(join(raiz, 'src', f)).mtimeMs),
+  );
+  if (statSync(rutaManifiesto).mtimeMs < masNuevo) {
+    throw new Error('El manifiesto de Storybook es más viejo que src/. Usa `npm run docs-agentes`, que lo reconstruye.');
+  }
+}
 const manifiesto = leerManifiesto(args.storybook, { raiz, exportadas });
 const datos = await cargar(join(raiz, 'src/docs/fundamentos/datos.ts'));
 
@@ -137,7 +151,8 @@ escribir(
 const pendientes = figmaComponentes.componentes.filter(
   (c) => !c.nombre.startsWith('Icono/') && !exportadas.includes(c.codigo) && !exportadas.includes(c.nombre),
 );
-const primeraFrase = (t) => (t ?? '').split(/\n\n|(?<=\.)\s/)[0].trim();
+// Primera línea del primer párrafo (no se corta en abreviaturas como «p. ej.»).
+const primeraFrase = (t) => (t ?? '').trim().split('\n')[0].trim();
 
 const indice = [
   `# ${PAQUETE} ${paquete.version}`,
