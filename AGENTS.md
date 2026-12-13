@@ -31,6 +31,13 @@ https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
 
 - Para pasar a código una componente que ya está en Figma (componente React, historias y ficha en Storybook), usa la skill `/nueva-componente-codigo`. Antes de escribir código investiga su patrón en el ARIA Authoring Practices Guide (APG) del W3C y los criterios WCAG 2.2 AA, y deja un contrato de accesibilidad con una prueba por cada línea.
 
+## Documentación para agentes
+
+- El paquete publica su documentación en Markdown para los agentes de quien lo instala: `dist/docs/` (índice, una ficha por componente, fundamentos, tokens y `componentes.json`) y la CLI `npx sistema-diseno` (`dist/cli.js`).
+- Se genera en `npm run build` (`npm run docs-agentes`) a partir de las mismas fuentes que Storybook: el manifiesto de `storybook build`, las fichas MDX, los contratos de accesibilidad y `figma.json`. **No se escribe documentación aparte para agentes** ni se edita `dist/docs` a mano: si algo sale mal, se arregla la fuente o el generador (`scripts/docs-agentes/`).
+- Cada pieza JSX de un MDX necesita su traductor en `scripts/docs-agentes/traductores.mjs`; si falta, el build falla.
+- `npm run test:docs-agentes` comprueba que la salida está completa (después de `npm run build`).
+
 ## Publicación
 
 - La librería se publica en GitHub Packages como `@cgm164/sistema-diseno`. Lo que se publica es lo que exporta `src/index.ts` (a través de `src/ui/index.ts`), más `estilos.css` y `tokens.css`.

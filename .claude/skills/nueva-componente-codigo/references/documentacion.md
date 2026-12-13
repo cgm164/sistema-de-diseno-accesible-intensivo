@@ -96,6 +96,7 @@ import { Casilla } from './Casilla';
 - Ejemplo completo: `src/ui/Casilla/Casilla.mdx`.
 - Haz / No hagas enseña el caso con la componente de verdad, igual que en Figma. Si el «No hagas» es inaccesible a propósito (un campo sin etiqueta), no lo pintes: usa la captura de esa tarjeta de Figma (`get_screenshot`) como imagen, con un `alt` que describa el error.
 - `nota` dice siempre qué falta de revisión manual mientras la ficha esté en Borrador.
+- La ficha también se publica en Markdown para los agentes que instalan el paquete (`dist/docs/componentes/<NombreCodigo>.md`, con `npm run build`). Usa solo las piezas de `_ficha` y los bloques `Canvas`, `Controls`, `ArgTypes` y `Source`: el generador (`scripts/docs-agentes/`) sabe traducirlos. Si necesitas una pieza nueva, añade también su traductor en `scripts/docs-agentes/traductores.mjs`; si no, el build falla.
 
 ## Piezas compartidas
 

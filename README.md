@@ -36,6 +36,21 @@ GitHub Packages pide un token para instalar, aunque el paquete sea visible.
 
 En el CI del proyecto que la usa, pasa el token como `NODE_AUTH_TOKEN` (en GitHub Actions basta `secrets.GITHUB_TOKEN` si el repo tiene acceso de lectura al paquete).
 
+## Para agentes
+
+El paquete lleva su documentación para los agentes de programación (Claude Code, Codex, Cursor…), generada de Storybook y Figma y con la misma versión que la librería:
+
+- `node_modules/@cgm164/sistema-diseno/dist/docs/index.md`: índice con las reglas, las componentes, los fundamentos y los tokens. Una ficha en Markdown por componente.
+- CLI:
+
+  ```bash
+  npx sistema-diseno agentes            # añade al AGENTS.md del proyecto un bloque que apunta a las docs (una vez; --claude crea también CLAUDE.md)
+  npx sistema-diseno docs list          # índice
+  npx sistema-diseno docs show Casilla  # ficha de una componente
+  ```
+
+El bloque de `AGENTS.md` no lleva número de versión: al actualizar la librería, el agente lee las docs nuevas sin volver a ejecutarlo.
+
 ## Desarrollar
 
 Necesitas Node 20 o superior.
@@ -52,6 +67,8 @@ Storybook se abre en http://localhost:6006.
 | `npm run storybook` | Arranca Storybook en local |
 | `npm run build` | Genera la librería en `dist/` (JS, tipos y CSS) |
 | `npm run build-storybook` | Genera la versión estática de Storybook |
+| `npm run docs-agentes` | Regenera `dist/docs/` (docs para agentes) desde Storybook; va incluido en `build` |
+| `npm run test:docs-agentes` | Comprueba la documentación para agentes (después de `build`) |
 | `npm run tokens` | Regenera `src/tokens/tokens.css` desde `src/tokens/figma.json` |
 | `npm run lint` | Revisa el código con oxlint |
 | `npx changeset` | Añade una nota de cambio para la próxima versión |
@@ -86,6 +103,7 @@ Para ver qué ha cambiado sin tocar nada: `node scripts/sincronizar-figma.mjs fu
 - `src/docs/fundamentos/`: documentación de color, tipografía, espacio, forma, foco y accesibilidad.
 - `src/ui/`: componentes de la librería. `src/ui/index.ts` decide qué se publica.
 - `src/index.ts`: entrada del paquete publicado.
+- `scripts/docs-agentes.mjs` y `scripts/docs-agentes/`: generador de la documentación para agentes (`dist/docs/`); `scripts/cli.mjs`, la CLI `sistema-diseno`.
 
 ## Reglas
 

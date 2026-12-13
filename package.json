@@ -2,6 +2,11 @@
   "name": "@cgm164/sistema-diseno",
   "version": "0.1.1",
   "description": "Sistema de diseño accesible: componentes React y tokens de Figma.",
+  "keywords": [
+    "design-system",
+    "react",
+    "accesibilidad"
+  ],
   "license": "UNLICENSED",
   "type": "module",
   "repository": {
@@ -13,6 +18,9 @@
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "sistema-diseno": "./dist/cli.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -20,6 +28,7 @@
     },
     "./estilos.css": "./dist/estilos.css",
     "./tokens.css": "./dist/tokens.css",
+    "./docs/*": "./dist/docs/*",
     "./package.json": "./package.json"
   },
   "sideEffects": [
@@ -29,14 +38,16 @@
     "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.lib.json && node scripts/preparar-dist.mjs",
+    "build": "vite build && tsc -p tsconfig.lib.json && node scripts/preparar-dist.mjs && npm run docs-agentes",
     "prepublishOnly": "npm run build",
     "lint": "oxlint",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "tokens": "node scripts/tokens.mjs",
     "changeset": "changeset",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "docs-agentes": "storybook build --quiet -o node_modules/.cache/storybook-agentes && node scripts/docs-agentes.mjs",
+    "test:docs-agentes": "node --test scripts/*.test.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -65,8 +76,13 @@
     "react": "^19.3.1",
     "react-docgen": "^8.0.2",
     "react-dom": "^19.3.1",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
     "storybook": "^11.0.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "unified": "^11.0.5",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
   }
