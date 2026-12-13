@@ -22,6 +22,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      # Documentación para agentes que viaja en el paquete (dist/docs, skill y CLI).
+      - run: npm run test:docs-agentes
 
       # Pruebas de las historias de Storybook (interacción y axe) en Chromium.
       - run: npx playwright install --with-deps chromium
