@@ -1,0 +1,8 @@
+{
+  "$schema": "https://agent-browser.dev/schema.json",
+  "allowedDomains": ["localhost", "127.0.0.1"],
+  "contentBoundaries": true,
+  "maxOutput": 50000,
+  "idleTimeout": "30m",
+  "screenshotFormat": "png"
+}
