@@ -162,9 +162,11 @@ const indice = [
     '1. **Busca aquí antes de crear.** Si la componente existe, úsala con las props documentadas en su ficha; no las supongas por el nombre ni por otra librería.',
     '2. **Solo tokens de rol.** Nada de colores, medidas ni tamaños de letra escritos a mano: usa las variables de [tokens.md](tokens.md). Nunca la paleta.',
     '3. **Accesible por defecto:** WCAG 2.2 AA. Cada ficha trae su contrato de accesibilidad (teclado, ARIA, criterios); respétalo al componer.',
-    '4. **Si falta una componente, no la improvises:** avisa. Mira abajo las que ya existen en Figma y aún no en código.',
+    '4. **Si falta una componente, no la improvises:** avisa y abre un issue (abajo). Mira también las que ya existen en Figma y aún no en código.',
     '5. **Mismos nombres que en Figma** para componentes, propiedades y tokens.',
   ].join('\n'),
+  '## Feedback',
+  'Si detectas un fallo en una componente, algo que el sistema no cubre, documentación que falta o es incorrecta, o una barrera de accesibilidad, abre un issue: `npx sistema-diseno feedback --tipo <bug|necesidad|documentacion|accesibilidad> --titulo "…" [--componente <Nombre>] --cuerpo -` (cuerpo por stdin). El repositorio es público: sin código del proyecto, nombres de cliente, rutas ni datos personales. Ejecuta `npx sistema-diseno` para ver todas las opciones.',
   '## Instalación',
   '```tsx\n' +
     `import '${PAQUETE}/estilos.css'; // una sola vez, en la entrada de la app (tokens + estilos + fuente Inter)\n` +

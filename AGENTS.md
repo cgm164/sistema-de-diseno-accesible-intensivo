@@ -37,6 +37,7 @@ https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
 - Se genera en `npm run build` (`npm run docs-agentes`) a partir de las mismas fuentes que Storybook: el manifiesto de `storybook build`, las fichas MDX, los contratos de accesibilidad y `figma.json`. **No se escribe documentación aparte para agentes** ni se edita `dist/docs` a mano: si algo sale mal, se arregla la fuente o el generador (`scripts/docs-agentes/`).
 - Cada pieza JSX de un MDX necesita su traductor en `scripts/docs-agentes/traductores.mjs`; si falta, el build falla.
 - `npm run test:docs-agentes` comprueba que la salida está completa (después de `npm run build`).
+- **Feedback de los consumidores.** El bloque que escribe `npx sistema-diseno agentes` pide al agente del consumidor que abra un issue con `npx sistema-diseno feedback` cuando encuentre un fallo, una necesidad, un hueco en la documentación o una barrera de accesibilidad. El issue lleva la marca `<!-- feedback-agente tipo=… -->`, y la Action `etiquetar-feedback.yml` le pone `feedback-agente` y la etiqueta del tipo. Esos issues son el roadmap que llega de los consumidores.
 
 ## Publicación
 
