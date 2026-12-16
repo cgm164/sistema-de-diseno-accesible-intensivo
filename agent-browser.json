@@ -1,8 +1,25 @@
 {
   "$schema": "https://agent-browser.dev/schema.json",
-  "allowedDomains": ["localhost", "127.0.0.1"],
+  "allowedDomains": [
+    "localhost",
+    "127.0.0.1"
+  ],
   "contentBoundaries": true,
   "maxOutput": 50000,
   "idleTimeout": "30m",
-  "screenshotFormat": "png"
+  "screenshotFormat": "png",
+  "plugins": [
+    {
+      "name": "lector",
+      "command": "agent-browser-plugin-lector",
+      "capabilities": [
+        "command.run",
+        "lector.leer",
+        "lector.tabular",
+        "lector.elemento",
+        "lector.rotor",
+        "lector.anuncios"
+      ]
+    }
+  ]
 }
