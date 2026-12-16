@@ -64,7 +64,7 @@ Reglas:
 - Lo que React Aria pinta en un portal (Modal, Popover) no está en `canvas`: búscalo con `screen` de `storybook/test`.
 - Estados mixtos: `toBePartiallyChecked()`. Errores: `toBeInvalid()` o `toHaveAttribute('aria-invalid', 'true')`.
 - Si una variante solo tiene sentido dentro de un conjunto (Indeterminada en una casilla madre), añade una historia con ese conjunto y prueba el teclado en él.
-- El foco visible (`data-focus-visible`) solo aparece si la ventana tiene el foco. Si lo compruebas a mano en el navegador, abre `iframe.html?id=<historia>` y pulsa Tab tú: en el gestor de Storybook la historia Foco puede verse sin anillo aunque la prueba pase.
+- El foco visible (`data-focus-visible`) solo aparece si la ventana tiene el foco. Si lo compruebas a mano, hazlo con agent-browser (`npx agent-browser open "http://localhost:6006/iframe.html?id=<historia>"`, luego `npx agent-browser press Tab` y `npx agent-browser screenshot`): en el gestor de Storybook la historia Foco puede verse sin anillo aunque la prueba pase.
 
 ## ARIA
 

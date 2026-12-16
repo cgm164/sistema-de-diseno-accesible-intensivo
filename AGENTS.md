@@ -49,6 +49,23 @@ https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
 <!-- BEGIN:storybook-skills -->
 <!-- Storybook updates this section on upgrade. Remove both markers to keep your own edits. -->
 
+## Navegador: solo agent-browser
+
+En este repositorio **el único navegador que usan los agentes es [agent-browser](https://agent-browser.dev/)**, instalado como dependencia de desarrollo. Sirve para abrir Storybook, mirar una página, hacer capturas o probar algo a mano.
+
+- **No uses ningún otro navegador**: ni el navegador integrado de la app de Claude (`mcp__Claude_Browser__*`, `preview_start`), ni Claude in Chrome (`mcp__claude-in-chrome__*`), ni el control del ordenador sobre un navegador, ni Playwright o Puppeteer escritos a mano. `.claude/settings.json` bloquea los dos primeros.
+- **Usa siempre `npx agent-browser`**, no un `agent-browser` global: así se usa la versión fijada en `package.json`.
+- Antes del primer comando, carga su guía: `npx agent-browser skills get core` (la skill `/agent-browser` del proyecto apunta ahí).
+- **Flujo básico:**
+  1. `npx agent-browser open <url>`: abre la página.
+  2. `npx agent-browser snapshot -i`: lista los elementos interactivos con referencias (`@e1`, `@e2`…).
+  3. `npx agent-browser click @e1` / `fill @e2 "texto"` / `press Tab`: interactúa con esas referencias.
+  4. Vuelve a hacer `snapshot` después de cada cambio de la página. Las capturas, con `npx agent-browser screenshot <ruta>`.
+- **Configuración:** `agent-browser.json` (solo se abren `localhost` y `127.0.0.1`, y el contenido de la página llega marcado como no fiable). `.claude/settings.json` la carga con `AGENT_BROWSER_CONFIG` y usa la sesión `sistema-diseno`. Si otro agente no lee ese fichero, exporta tú las dos variables: `AGENT_BROWSER_CONFIG=./agent-browser.json AGENT_BROWSER_SESSION=sistema-diseno`. Para abrir otro dominio, añádelo a `allowedDomains` y dilo en la PR.
+- **Storybook:** arráncalo en segundo plano con `npm run storybook` y ábrelo con `npx agent-browser open http://localhost:6006`. Una historia sola: `http://localhost:6006/iframe.html?id=<historia>`.
+- Las pruebas de las historias (`npx storybook tools test run`, `npx vitest`) siguen usando Playwright por debajo: eso no es un navegador del agente y no cambia.
+- Si algo falla, `npx agent-browser doctor`. Al terminar, `npx agent-browser close`.
+
 ## Storybook
 
 For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.

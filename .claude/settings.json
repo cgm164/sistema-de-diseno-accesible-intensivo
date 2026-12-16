@@ -1,0 +1,29 @@
+{
+  "env": {
+    "AGENT_BROWSER_CONFIG": "./agent-browser.json",
+    "AGENT_BROWSER_SESSION": "sistema-diseno"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npx agent-browser:*)",
+      "Bash(agent-browser:*)"
+    ],
+    "deny": [
+      "mcp__Claude_Browser",
+      "mcp__claude-in-chrome"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Claude_Browser__.*|mcp__claude-in-chrome__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/solo-agent-browser.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
