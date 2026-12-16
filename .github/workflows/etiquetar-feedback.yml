@@ -1,0 +1,35 @@
+name: Etiquetar feedback de agentes
+
+# Los issues que abre `npx sistema-diseno feedback` llevan una marca oculta
+# `<!-- feedback-agente tipo=… -->`. Quien abre el issue no colabora en el repositorio
+# y no puede poner etiquetas: las pone esta Action.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  etiquetar:
+    if: contains(github.event.issue.body, '<!-- feedback-agente ')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Añadir etiquetas
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMERO: ${{ github.event.issue.number }}
+          CUERPO: ${{ github.event.issue.body }}
+        run: |
+          # El tipo sale de una lista cerrada; el texto del issue nunca se ejecuta.
+          tipo=$(printf '%s' "$CUERPO" | grep -oE '<!-- feedback-agente tipo=(bug|necesidad|documentacion|accesibilidad) ' | head -1 | sed -E 's/.*tipo=([a-z]+) /\1/')
+          case "$tipo" in
+            bug) etiqueta=bug ;;
+            necesidad) etiqueta=enhancement ;;
+            documentacion) etiqueta=documentation ;;
+            accesibilidad) etiqueta=accessibility ;;
+            *) etiqueta= ;;
+          esac
+          gh issue edit "$NUMERO" --repo "$REPO" --add-label feedback-agente ${etiqueta:+--add-label "$etiqueta"}
