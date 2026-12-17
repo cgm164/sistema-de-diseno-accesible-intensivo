@@ -1,0 +1,94 @@
+/*
+ * Campo de texto. Las partes se llaman como las capas del maestro de Figma: etiqueta, campo, ayuda,
+ * error, icono. Solo tokens de rol. Los estados salen de los atributos data-* de React Aria.
+ */
+
+.campo-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.campo-texto-etiqueta {
+  color: var(--color-text-primary);
+  font-family: var(--texto-boton-familia);
+  font-size: var(--texto-boton-tamano);
+  font-weight: var(--texto-boton-peso);
+  line-height: var(--texto-boton-interlineado);
+  letter-spacing: var(--texto-boton-espaciado);
+  text-decoration: var(--texto-boton-decoracion);
+}
+
+.campo-texto-campo {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  margin: 0;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-3);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  background-color: var(--color-background-page);
+  color: var(--color-text-primary);
+  font-family: var(--texto-cuerpo-familia);
+  font-size: var(--texto-cuerpo-tamano);
+  font-weight: var(--texto-cuerpo-peso);
+  line-height: var(--texto-cuerpo-interlineado);
+  letter-spacing: var(--texto-cuerpo-espaciado);
+  text-decoration: var(--texto-cuerpo-decoracion);
+}
+
+.campo-texto-campo[data-hovered] {
+  border-color: var(--color-text-secondary);
+}
+
+.campo-texto-campo[data-invalid] {
+  border-color: var(--color-error);
+}
+
+/* Foco: el anillo de Fundamentos alrededor del campo. */
+.campo-texto-campo[data-focus-visible] {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.campo-texto-ayuda {
+  color: var(--color-text-secondary);
+  font-family: var(--texto-pequeno-familia);
+  font-size: var(--texto-pequeno-tamano);
+  font-weight: var(--texto-pequeno-peso);
+  line-height: var(--texto-pequeno-interlineado);
+  letter-spacing: var(--texto-pequeno-espaciado);
+  text-decoration: var(--texto-pequeno-decoracion);
+}
+
+.campo-texto-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-error);
+  font-family: var(--texto-pequeno-familia);
+  font-size: var(--texto-pequeno-tamano);
+  font-weight: var(--texto-pequeno-peso);
+  line-height: var(--texto-pequeno-interlineado);
+  letter-spacing: var(--texto-pequeno-espaciado);
+  text-decoration: var(--texto-pequeno-decoracion);
+}
+
+.campo-texto-icono {
+  flex: none;
+  inline-size: var(--space-4);
+  block-size: var(--space-4);
+}
+
+/* Desactivado: en Figma, etiqueta, valor y ayuda pasan a color/text/tertiary. */
+.campo-texto[data-disabled] .campo-texto-etiqueta,
+.campo-texto[data-disabled] .campo-texto-campo,
+.campo-texto[data-disabled] .campo-texto-ayuda {
+  color: var(--color-text-tertiary);
+}
+
+.campo-texto-campo[data-disabled] {
+  cursor: not-allowed;
+}

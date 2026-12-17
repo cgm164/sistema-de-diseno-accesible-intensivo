@@ -1,0 +1,105 @@
+import { Meta, Canvas, Controls, ArgTypes, Source } from '@storybook/addon-docs/blocks';
+import { Cabecera, Seccion, Matriz, Anatomia, HazNoHagas, Accesibilidad } from '../_ficha';
+import * as Historias from './CampoTexto.stories';
+import { contrato } from './CampoTexto.contrato';
+import { CampoTexto } from './CampoTexto';
+
+<Meta of={Historias} />
+
+<Cabecera
+  nombre="Campo de texto"
+  estado="Borrador · 0.1"
+  descripcion="Recoge un dato corto que quien compra escribe, como su correo o su código postal."
+  nota="Teclado, ARIA y axe probados automáticamente. Falta la revisión manual con lector de pantalla para pasar a Estable · 1.0."
+  figma="355-2"
+/>
+
+<Seccion
+  titulo="Variantes"
+  frase="Cinco estados, con o sin texto de ayuda. Propiedades: Estado, Con ayuda, Etiqueta, Valor, Ayuda y Error. Sobre y Foco dependen del ratón y del teclado: míralos en las historias Sobre y Foco."
+>
+  <Matriz
+    columnas={['Con ayuda: sí', 'Con ayuda: no']}
+    filas={[
+      {
+        nombre: 'Normal',
+        celdas: [
+          <CampoTexto etiqueta="Correo electrónico" ayuda="Te enviamos aquí el recibo" defaultValue="ana@correo.es" />,
+          <CampoTexto etiqueta="Correo electrónico" defaultValue="ana@correo.es" />,
+        ],
+      },
+      {
+        nombre: 'Error',
+        celdas: [
+          <CampoTexto etiqueta="Correo electrónico" ayuda="Te enviamos aquí el recibo" defaultValue="ana.correo.es" error="Escribe un correo con @, por ejemplo ana@correo.es" />,
+          <CampoTexto etiqueta="Correo electrónico" defaultValue="ana.correo.es" error="Escribe un correo con @, por ejemplo ana@correo.es" />,
+        ],
+      },
+      {
+        nombre: 'Desactivado',
+        celdas: [
+          <CampoTexto etiqueta="Correo electrónico" ayuda="Te enviamos aquí el recibo" defaultValue="ana@correo.es" desactivado />,
+          <CampoTexto etiqueta="Correo electrónico" defaultValue="ana@correo.es" desactivado />,
+        ],
+      },
+    ]}
+  />
+  <Canvas of={Historias.Normal} />
+  <Controls of={Historias.Normal} include={['etiqueta', 'ayuda', 'error', 'desactivado', 'defaultValue', 'isRequired']} />
+</Seccion>
+
+<Seccion titulo="Anatomía">
+  <Anatomia
+    ejemplo={<CampoTexto etiqueta="Correo electrónico" ayuda="Te enviamos aquí el recibo" defaultValue="ana.correo.es" error="Escribe un correo con @, por ejemplo ana@correo.es" />}
+    partes={[
+      { nombre: 'Etiqueta', explicacion: 'Siempre visible. Dice qué dato se pide y es el nombre accesible del campo.' },
+      { nombre: 'Contenedor', explicacion: 'Donde se escribe. Mide como mínimo 44 px de alto. El borde cambia con el estado.' },
+      { nombre: 'Valor', explicacion: 'Lo que ha escrito quien compra, con el estilo Cuerpo.' },
+      { nombre: 'Texto de ayuda', explicacion: 'Opcional. Explica el formato o para qué sirve el dato.' },
+      { nombre: 'Mensaje de error', explicacion: 'Icono y texto: qué falla y cómo arreglarlo. No depende solo del color.' },
+    ]}
+  />
+</Seccion>
+
+<Seccion titulo="Uso">
+  <HazNoHagas
+    haz={{
+      ejemplo: <CampoTexto etiqueta="Correo electrónico" ayuda="Te enviamos aquí el recibo" defaultValue="ana@correo.es" />,
+      texto: 'Pon una etiqueta visible que diga qué dato se pide. Si hay un formato, explícalo en la ayuda.',
+    }}
+    noHagas={{
+      ejemplo: <CampoTexto etiqueta="Correo electrónico" defaultValue="ana@correo.es" />,
+      texto: 'No uses el texto de dentro del campo como etiqueta: desaparece en cuanto se escribe.',
+    }}
+  />
+
+  Si el campo es obligatorio, pasa `isRequired` (aria-required). Los campos opcionales dicen «(opcional)» en la etiqueta.
+
+  <Canvas of={Historias.Obligatorio} />
+</Seccion>
+
+<Seccion titulo="Accesibilidad">
+  <Accesibilidad contrato={contrato} />
+</Seccion>
+
+<Seccion titulo="Código">
+  <Source language="tsx" code={`import { CampoTexto } from './ui';
+
+<CampoTexto
+  etiqueta="Correo electrónico"
+  ayuda="Te enviamos aquí el recibo"
+  type="email"
+  autoComplete="email"
+  isRequired
+  onChange={(valor) => …}
+/>`} />
+
+  El valor es estado de uso: `defaultValue` (sin controlar) o `value` con `onChange` (controlado), como en React Aria. Pasa `type` y `autoComplete` para que el navegador sepa qué dato se pide (WCAG 1.3.5).
+
+  <ArgTypes
+    of={Historias}
+    include={['etiqueta', 'ayuda', 'error', 'desactivado', 'defaultValue', 'value', 'onChange', 'isRequired', 'type', 'autoComplete', 'name', 'inputMode']}
+  />
+
+  El resto de props de `TextField` de React Aria también se aceptan.
+</Seccion>
