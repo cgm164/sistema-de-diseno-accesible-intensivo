@@ -7,6 +7,13 @@
       "source": "vercel-labs/agent-browser",
       "sourceType": "github"
     },
+    "auditoria-lector": {
+      "commit": "2baf5d4c426fd151e4d66f9df9beba284ebd365a",
+      "computedHash": "6ba5db3f17d9a3ac0cbccbdde5474883c36c68371cc5192544008a5c7b9ff938",
+      "skillPath": "skills/auditoria-lector/SKILL.md",
+      "source": "cgm164/agent-browser-plugin-lector",
+      "sourceType": "github"
+    },
     "component-docs": {
       "commit": "2c124c53511fe9db437557833f72a1984aa66226",
       "computedHash": "9023298e1534c5dfc4d807c87374645dc9da4975424ef2caac55222407cd1797",

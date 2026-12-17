@@ -6,7 +6,9 @@
   "permissions": {
     "allow": [
       "Bash(npx agent-browser:*)",
-      "Bash(agent-browser:*)"
+      "Bash(agent-browser:*)",
+      "Bash(lector:*)",
+      "Bash(npx lector:*)"
     ],
     "deny": [
       "mcp__Claude_Browser",

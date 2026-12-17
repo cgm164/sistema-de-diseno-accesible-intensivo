@@ -74,6 +74,23 @@ En este repositorio **el único navegador que usan los agentes es [agent-browser
 - Las pruebas de las historias (`npx storybook tools test run`, `npx vitest`) siguen usando Playwright por debajo: eso no es un navegador del agente y no cambia.
 - Si algo falla, `npx agent-browser doctor`. Al terminar, `npx agent-browser close`.
 
+### Lector de pantalla virtual (plugin `lector`)
+
+Para auditar la accesibilidad con agent-browser está el plugin [agent-browser-plugin-lector](https://github.com/cgm164/agent-browser-plugin-lector) (repositorio privado). Junta el lector virtual de Guidepup con el árbol de accesibilidad de Chrome. Cuando no coinciden, manda Chrome.
+
+- **Instalación**, una vez por máquina: `npm install -g github:cgm164/agent-browser-plugin-lector`. Deja las órdenes `lector` y `agent-browser-plugin-lector`. No es una dependencia del proyecto porque el repositorio es privado y la CI no podría instalarlo.
+- **Registro:** `agent-browser.json` declara el plugin `lector` (`npx agent-browser plugin list`).
+- **Órdenes** sobre la pestaña abierta con agent-browser, con la zona como selector CSS (`#storybook-root` en una historia):
+  - `lector leer <zona>`: la lectura en orden.
+  - `lector tabular <zona>` y `--inverso`: las paradas de Tab y de Mayús + Tab.
+  - `lector elemento <selector>`: nombre, rol, descripción y estados.
+  - `lector rotor [encabezados|regiones|enlaces|campos|botones] <zona>`: las listas del rotor.
+  - `lector anuncios iniciar|parar`: lo que dicen las regiones vivas durante una acción.
+
+  `--json` da la salida completa. La orden sale con código 2 si hay errores.
+- **Auditorías:** sigue la skill `/auditoria-lector`, que junta axe-core (`npx agent-browser a11y`), todas las órdenes de `lector` y un informe por criterio WCAG 2.2 AA. Para una componente, compara además la salida con su `<Nombre>.contrato.ts`: nombre accesible, teclado, atributos por estado y foco.
+- El lector virtual **no sustituye** la prueba con VoiceOver y NVDA del apartado `manual` de cada contrato.
+
 ## Storybook
 
 For every change to how the UI looks (you create, change, or delete a component, story, style, theme, or design token), follow these steps in order. First invoke the Storybook skills of steps 1 and 2, before you edit any file. Then follow each skill at its step.
