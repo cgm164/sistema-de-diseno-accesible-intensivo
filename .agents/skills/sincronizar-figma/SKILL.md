@@ -24,7 +24,7 @@ Herramientas que usa la receta:
 Carlos autorizó el 9 de diciembre de 2026 que esta sincronización fusione sus propias PR y publique la versión **solo** cuando se cumple todo esto:
 
 1. `autonomo: true` en los dos informes del script: nada `major` (eliminaciones, renombrados, cambios de tipo o de nombre CSS), ninguna componente nueva y ningún par de colores que deje de cumplir WCAG 2.2 AA.
-2. La revisión de código (paso 7) termina sin hallazgos pendientes.
+2. La revisión de código (paso 7) termina sin hallazgos pendientes, tampoco bloqueantes ni importantes de la auditoría de accesibilidad.
 3. `npm run lint`, `npm run build` y las pruebas de Storybook pasan en local, y el check **Verificar** de la PR está en verde.
 
 En esta sincronización, para lo que cumple esas condiciones, **Figma manda**: es la excepción acordada a «si el código y Figma no coinciden, pregunta» de `AGENTS.md`. Todo lo demás se deja en una PR con la etiqueta `necesita-revision`, sin fusionar, y se avisa a Carlos.
@@ -126,7 +126,7 @@ npx vitest run --project storybook
    - Título: `Figma → código: <resumen corto> (<AAAA-MM-DD>)`.
    - Etiqueta `sincronizacion-figma` (créala si no existe) y, si `autonomo` es `false`, también `necesita-revision`.
    - Descripción: tabla de cambios (qué, antes, después, nivel), tabla de contraste con lo que empeora o ya fallaba, `motivosParaEsperar` si los hay, comprobaciones hechas y el changeset.
-2. Revisión: invoca la skill `code-review` con nivel `high` sobre la PR. Además, lanza un subagente que revise el diff, sin tu razonamiento, contra `AGENTS.md`: mismos nombres que Figma, solo tokens de rol, nada en crudo, accesibilidad (APG y WCAG 2.2 AA), historias y contrato al día, changeset correcto.
+2. Revisión: invoca la skill `code-review` con nivel `high` sobre la PR. Además, lanza un subagente que revise el diff, sin tu razonamiento, contra `AGENTS.md`: mismos nombres que Figma, solo tokens de rol, nada en crudo, historias y contrato al día, changeset correcto. Si el diff toca `src/ui/` o los tokens de color, de foco o `target/*`, lanza también, en paralelo, el subagente `auditor-accesibilidad` (skill `/auditar-accesibilidad`) con el diff: revisa el teclado, lo que recibe el lector de pantalla y WCAG 2.2 AA en el navegador. Sus hallazgos bloqueantes e importantes son hallazgos de esta revisión, y sus «Preguntas para Carlos» dejan la PR en `necesita-revision`.
 3. Arregla los hallazgos confirmados, vuelve a verificar (paso 6) y repite la revisión. Como mucho dos rondas. Si quedan hallazgos, la PR queda en `necesita-revision`.
 4. Deja en la PR un comentario con el resultado de la revisión: hallazgos, qué se arregló y qué queda.
 

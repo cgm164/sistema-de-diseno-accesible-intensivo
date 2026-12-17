@@ -31,6 +31,14 @@ https://www.figma.com/design/cG4LQeErHQzHR46VSAhTt2
 
 - Para pasar a código una componente que ya está en Figma (componente React, historias y ficha en Storybook), usa la skill `/nueva-componente-codigo`. Antes de escribir código investiga su patrón en el ARIA Authoring Practices Guide (APG) del W3C y los criterios WCAG 2.2 AA, y deja un contrato de accesibilidad con una prueba por cada línea.
 
+### Auditoría de accesibilidad
+
+- El subagente `auditor-accesibilidad` (`.claude/agents/auditor-accesibilidad.md`) revisa de forma independiente que el teclado, lo que recibe un lector de pantalla y los criterios básicos de WCAG 2.2 AA funcionan de verdad en el navegador. Sigue la skill `/auditar-accesibilidad`, que es donde están sus reglas.
+- **Siempre como subagente, con contexto limpio y con el modelo Sonnet.** Nunca hagas la auditoría en el propio chat ni la lances como fork: lanza el subagente `auditor-accesibilidad` (o `/auditar-accesibilidad <componentes>`, que lo lanza por ti). Si no puedes lanzarlo, dilo y para.
+- **Solo informa**: no edita ficheros. Devuelve un veredicto, los hallazgos con su evidencia, la matriz del contrato y el guion para la revisión manual con VoiceOver y NVDA.
+- Lánzalo después de crear o cambiar una componente, sus estilos o los tokens de color, de foco o `target/*`, y dale la componente o el diff **sin tu razonamiento**. `/nueva-componente-codigo` y `/sincronizar-figma` ya lo hacen.
+- Un hallazgo bloqueante o importante se arregla antes de cerrar. Lo que deja en «Preguntas para Carlos» no lo decidas tú.
+
 ## Documentación para agentes
 
 - El paquete publica su documentación en Markdown para los agentes de quien lo instala: `dist/docs/` (índice, una ficha por componente, fundamentos, tokens y `componentes.json`) y la CLI `npx sistema-diseno` (`dist/cli.js`).
